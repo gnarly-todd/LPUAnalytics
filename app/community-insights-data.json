@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-11T06:26:24.505Z",
-  "statsUpdatedAt": "2026-12-11T06:15:05.313Z",
-  "totalProfiles": 5736,
+  "fetchedAt": "2026-12-12T06:23:43.669Z",
+  "statsUpdatedAt": "2026-12-12T06:15:06.280Z",
+  "totalProfiles": 5746,
   "cohorts": {
     "all": {
-      "own": { "users": 4090, "average": 11.841564792176039, "maximum": 870 },
-      "allLists": { "users": 4441, "average": 24.950911956766493, "maximum": 870 },
-      "picked": { "users": 3918, "average": 8.595967330270547, "maximum": 397 },
-      "recordedLocks": { "users": 906, "average": 12.7439293598234, "maximum": 388 },
-      "wishlist": { "users": 968, "average": 9.143595041322314, "maximum": 243 },
+      "own": { "users": 4094, "average": 11.838055691255496, "maximum": 870 },
+      "allLists": { "users": 4445, "average": 24.942407199100114, "maximum": 870 },
+      "picked": { "users": 3923, "average": 8.590874330869232, "maximum": 398 },
+      "recordedLocks": { "users": 907, "average": 12.734288864388093, "maximum": 389 },
+      "wishlist": { "users": 968, "average": 9.142561983471074, "maximum": 243 },
       "projects": { "users": 116, "average": 2.060344827586207, "maximum": 7 },
-      "awards": { "users": 975, "average": 2.943589743589744, "maximum": 21 },
+      "awards": { "users": 976, "average": 2.9436475409836067, "maximum": 21 },
       "raffleWatchlist": { "users": 148, "average": 6.972972972972973, "maximum": 52 },
       "recorded": { "users": 413, "average": 9.00726392251816, "maximum": 250 },
       "safelocksOwn": { "users": 113, "average": 2.7964601769911503, "maximum": 18 },
@@ -19,17 +19,17 @@
       "safelocksWishlist": { "users": 14, "average": 1.7857142857142858, "maximum": 9 }
     },
     "black": {
-      "own": { "users": 103, "average": 92.27184466019418, "maximum": 870 },
-      "allLists": { "users": 114, "average": 253.6315789473684, "maximum": 870 },
-      "picked": { "users": 104, "average": 75.6923076923077, "maximum": 397 },
+      "own": { "users": 103, "average": 92.30097087378641, "maximum": 870 },
+      "allLists": { "users": 114, "average": 253.71052631578948, "maximum": 870 },
+      "picked": { "users": 104, "average": 75.72115384615384, "maximum": 398 },
       "recorded": { "users": 51, "average": 42.23529411764706, "maximum": 250 },
-      "wishlist": { "users": 50, "average": 30.76, "maximum": 241 },
-      "recordedLocks": { "users": 107, "average": 61.2803738317757, "maximum": 388 },
+      "wishlist": { "users": 50, "average": 30.74, "maximum": 241 },
+      "recordedLocks": { "users": 107, "average": 61.308411214953274, "maximum": 389 },
       "safelocksOwn": { "users": 40, "average": 3.7, "maximum": 18 },
       "safelocksCracked": { "users": 28, "average": 1.75, "maximum": 5 },
       "projects": { "users": 79, "average": 2.367088607594937, "maximum": 7 },
       "raffleWatchlist": { "users": 21, "average": 8.19047619047619, "maximum": 36 },
-      "awards": { "users": 114, "average": 6.412280701754386, "maximum": 21 },
+      "awards": { "users": 114, "average": 6.421052631578948, "maximum": 21 },
       "safelocksWishlist": { "users": 2, "average": 1, "maximum": 1 }
     }
   },
@@ -478,7 +478,7 @@
     "72215ba4": 11,
     "2db935ea": 5,
     "169b80e3": 3,
-    "281aa393": 6,
+    "281aa393": 5,
     "e4bb0668": 13,
     "284bf0b0": 18,
     "842165cc": 4,
@@ -1070,8 +1070,8 @@
       "updatedAt": "2025-12-02T23:39:17.927Z",
       "rankDate": "",
       "documentedPicks": 110,
-      "popularity": 1499,
-      "scorecardCount": 108,
+      "popularity": 1507,
+      "scorecardCount": 109,
       "features": [],
       "flags": []
     },
@@ -1086,7 +1086,7 @@
       "updatedAt": "2025-12-02T23:39:17.927Z",
       "rankDate": "",
       "documentedPicks": 18,
-      "popularity": 150,
+      "popularity": 151,
       "scorecardCount": 18,
       "features": ["Unguttable"],
       "flags": []
@@ -1102,7 +1102,7 @@
       "updatedAt": "2025-12-02T23:39:17.927Z",
       "rankDate": "",
       "documentedPicks": 34,
-      "popularity": 479,
+      "popularity": 483,
       "scorecardCount": 34,
       "features": [],
       "flags": []
@@ -1118,8 +1118,8 @@
       "updatedAt": "2025-12-02T23:39:17.927Z",
       "rankDate": "",
       "documentedPicks": 161,
-      "popularity": 559,
-      "scorecardCount": 126,
+      "popularity": 562,
+      "scorecardCount": 127,
       "features": [],
       "flags": []
     },
@@ -1134,7 +1134,7 @@
       "updatedAt": "2025-12-02T23:39:17.927Z",
       "rankDate": "",
       "documentedPicks": 12,
-      "popularity": 87,
+      "popularity": 86,
       "scorecardCount": 12,
       "features": ["Unguttable"],
       "flags": []
@@ -1229,7 +1229,7 @@
       "updatedAt": "2025-12-02T23:39:17.928Z",
       "rankDate": "",
       "documentedPicks": 5,
-      "popularity": 53,
+      "popularity": 52,
       "scorecardCount": 5,
       "features": ["Unguttable"],
       "flags": []
@@ -1245,8 +1245,8 @@
       "updatedAt": "2025-12-02T23:39:17.928Z",
       "rankDate": "",
       "documentedPicks": 176,
-      "popularity": 1533,
-      "scorecardCount": 175,
+      "popularity": 1541,
+      "scorecardCount": 176,
       "features": ["Unguttable"],
       "flags": []
     },
@@ -1261,7 +1261,7 @@
       "updatedAt": "2025-12-02T23:39:17.928Z",
       "rankDate": "",
       "documentedPicks": 9,
-      "popularity": 57,
+      "popularity": 56,
       "scorecardCount": 9,
       "features": ["Unguttable"],
       "flags": []
@@ -1277,7 +1277,7 @@
       "updatedAt": "2025-12-02T23:39:17.928Z",
       "rankDate": "",
       "documentedPicks": 54,
-      "popularity": 517,
+      "popularity": 518,
       "scorecardCount": 54,
       "features": ["Unguttable"],
       "flags": []
@@ -1310,7 +1310,7 @@
       "rankDate": "",
       "documentedPicks": 15,
       "popularity": 194,
-      "scorecardCount": 14,
+      "scorecardCount": 15,
       "features": ["Unguttable"],
       "flags": []
     },
@@ -1357,7 +1357,7 @@
       "updatedAt": "2026-08-08T12:27:43.402Z",
       "rankDate": "",
       "documentedPicks": 2,
-      "popularity": 19,
+      "popularity": 20,
       "scorecardCount": 2,
       "features": ["Unguttable"],
       "flags": []
@@ -1373,7 +1373,7 @@
       "updatedAt": "2025-12-02T23:39:17.928Z",
       "rankDate": "",
       "documentedPicks": 53,
-      "popularity": 401,
+      "popularity": 403,
       "scorecardCount": 52,
       "features": ["Unguttable"],
       "flags": []
@@ -1404,8 +1404,8 @@
       "updatedAt": "2025-12-02T23:39:17.928Z",
       "rankDate": "",
       "documentedPicks": 25,
-      "popularity": 248,
-      "scorecardCount": 24,
+      "popularity": 251,
+      "scorecardCount": 25,
       "features": ["Unguttable"],
       "flags": []
     },
@@ -1533,7 +1533,7 @@
       "rankDate": "",
       "documentedPicks": 9,
       "popularity": 110,
-      "scorecardCount": 8,
+      "scorecardCount": 9,
       "features": [],
       "flags": []
     },
@@ -1640,7 +1640,7 @@
       "updatedAt": "2025-12-02T23:39:17.929Z",
       "rankDate": "",
       "documentedPicks": 41,
-      "popularity": 305,
+      "popularity": 308,
       "scorecardCount": 40,
       "features": ["Unguttable"],
       "flags": []
@@ -1656,7 +1656,7 @@
       "updatedAt": "2025-12-02T23:39:17.929Z",
       "rankDate": "",
       "documentedPicks": 97,
-      "popularity": 631,
+      "popularity": 636,
       "scorecardCount": 94,
       "features": ["Unguttable"],
       "flags": []
@@ -1672,7 +1672,7 @@
       "updatedAt": "2025-12-02T23:39:17.929Z",
       "rankDate": "",
       "documentedPicks": 62,
-      "popularity": 360,
+      "popularity": 361,
       "scorecardCount": 61,
       "features": ["Unguttable"],
       "flags": []
@@ -1688,7 +1688,7 @@
       "updatedAt": "2025-12-02T23:39:17.929Z",
       "rankDate": "",
       "documentedPicks": 24,
-      "popularity": 193,
+      "popularity": 195,
       "scorecardCount": 23,
       "features": ["Unguttable"],
       "flags": []
@@ -2208,8 +2208,8 @@
       "updatedAt": "2026-08-07T00:30:27.148Z",
       "rankDate": "",
       "documentedPicks": 260,
-      "popularity": 1905,
-      "scorecardCount": 257,
+      "popularity": 1914,
+      "scorecardCount": 258,
       "features": ["Unguttable"],
       "flags": []
     },
@@ -2256,7 +2256,7 @@
       "updatedAt": "2025-12-02T23:39:17.930Z",
       "rankDate": "",
       "documentedPicks": 59,
-      "popularity": 467,
+      "popularity": 470,
       "scorecardCount": 59,
       "features": ["Unguttable"],
       "flags": []
@@ -2272,7 +2272,7 @@
       "updatedAt": "2025-12-02T23:39:17.930Z",
       "rankDate": "",
       "documentedPicks": 12,
-      "popularity": 91,
+      "popularity": 90,
       "scorecardCount": 12,
       "features": ["Unguttable"],
       "flags": []
@@ -2459,7 +2459,7 @@
       "rankDate": "",
       "documentedPicks": 2,
       "popularity": 4,
-      "scorecardCount": 1,
+      "scorecardCount": 2,
       "features": [],
       "flags": []
     },
@@ -2506,7 +2506,7 @@
       "updatedAt": "2026-10-03T22:57:35.461Z",
       "rankDate": "",
       "documentedPicks": 11,
-      "popularity": 57,
+      "popularity": 59,
       "scorecardCount": 10,
       "features": [],
       "flags": []
@@ -2522,7 +2522,7 @@
       "updatedAt": "2026-11-10T02:37:46.762Z",
       "rankDate": "",
       "documentedPicks": 8,
-      "popularity": 120,
+      "popularity": 119,
       "scorecardCount": 8,
       "features": ["Unguttable"],
       "flags": []
@@ -2570,8 +2570,8 @@
       "updatedAt": "2025-12-02T23:39:17.930Z",
       "rankDate": "",
       "documentedPicks": 157,
-      "popularity": 1099,
-      "scorecardCount": 155,
+      "popularity": 1104,
+      "scorecardCount": 156,
       "features": ["Unguttable"],
       "flags": []
     },
@@ -2586,7 +2586,7 @@
       "updatedAt": "2026-10-30T03:08:31.489Z",
       "rankDate": "",
       "documentedPicks": 7,
-      "popularity": 41,
+      "popularity": 42,
       "scorecardCount": 7,
       "features": ["Unguttable"],
       "flags": []
@@ -2602,7 +2602,7 @@
       "updatedAt": "2026-11-10T02:37:46.762Z",
       "rankDate": "",
       "documentedPicks": 55,
-      "popularity": 554,
+      "popularity": 556,
       "scorecardCount": 46,
       "features": ["Unguttable"],
       "flags": []
@@ -2650,8 +2650,8 @@
       "updatedAt": "2026-07-10T19:02:09.517Z",
       "rankDate": "",
       "documentedPicks": 21,
-      "popularity": 163,
-      "scorecardCount": 20,
+      "popularity": 164,
+      "scorecardCount": 21,
       "features": ["Unguttable"],
       "flags": []
     },
@@ -2905,8 +2905,8 @@
       "updatedAt": "2025-12-15T19:25:31.865Z",
       "rankDate": "",
       "documentedPicks": 6,
-      "popularity": 14,
-      "scorecardCount": 5,
+      "popularity": 15,
+      "scorecardCount": 6,
       "features": ["Unguttable"],
       "flags": []
     },
@@ -3016,7 +3016,7 @@
       "updatedAt": "2025-12-02T23:39:17.931Z",
       "rankDate": "",
       "documentedPicks": 3,
-      "popularity": 25,
+      "popularity": 26,
       "scorecardCount": 3,
       "features": [],
       "flags": []
@@ -3078,8 +3078,8 @@
       "updatedAt": "2025-12-02T23:39:17.931Z",
       "rankDate": "",
       "documentedPicks": 3,
-      "popularity": 21,
-      "scorecardCount": 2,
+      "popularity": 22,
+      "scorecardCount": 3,
       "features": [],
       "flags": []
     },
@@ -3296,7 +3296,7 @@
       "updatedAt": "2026-08-09T15:55:06.935Z",
       "rankDate": "",
       "documentedPicks": 8,
-      "popularity": 72,
+      "popularity": 73,
       "scorecardCount": 8,
       "features": [],
       "flags": []
@@ -3360,7 +3360,7 @@
       "updatedAt": "2026-09-01T00:58:56.759Z",
       "rankDate": "2026-08-30T12:00:00.000Z",
       "documentedPicks": 90,
-      "popularity": 698,
+      "popularity": 699,
       "scorecardCount": 89,
       "features": ["Unguttable"],
       "flags": []
@@ -3376,7 +3376,7 @@
       "updatedAt": "2025-12-02T23:39:17.932Z",
       "rankDate": "",
       "documentedPicks": 16,
-      "popularity": 74,
+      "popularity": 75,
       "scorecardCount": 16,
       "features": [],
       "flags": []
@@ -3408,7 +3408,7 @@
       "updatedAt": "2026-09-18T17:33:33.526Z",
       "rankDate": "",
       "documentedPicks": 117,
-      "popularity": 709,
+      "popularity": 713,
       "scorecardCount": 117,
       "features": ["Unguttable"],
       "flags": ["Picking Risk"]
@@ -3487,7 +3487,7 @@
       "updatedAt": "2026-08-07T00:30:27.149Z",
       "rankDate": "",
       "documentedPicks": 38,
-      "popularity": 152,
+      "popularity": 151,
       "scorecardCount": 38,
       "features": [],
       "flags": []
@@ -3503,7 +3503,7 @@
       "updatedAt": "2025-12-02T23:39:17.932Z",
       "rankDate": "",
       "documentedPicks": 3,
-      "popularity": 34,
+      "popularity": 35,
       "scorecardCount": 3,
       "features": [],
       "flags": []
@@ -3688,7 +3688,7 @@
       "rankDate": "",
       "documentedPicks": 4,
       "popularity": 25,
-      "scorecardCount": 3,
+      "scorecardCount": 4,
       "features": ["Trap element"],
       "flags": []
     },
@@ -3814,8 +3814,8 @@
       "updatedAt": "2026-09-02T16:06:38.235Z",
       "rankDate": "",
       "documentedPicks": 154,
-      "popularity": 1068,
-      "scorecardCount": 152,
+      "popularity": 1075,
+      "scorecardCount": 153,
       "features": [],
       "flags": ["Picking Risk"]
     },
@@ -3830,7 +3830,7 @@
       "updatedAt": "2025-12-02T23:39:17.932Z",
       "rankDate": "",
       "documentedPicks": 20,
-      "popularity": 160,
+      "popularity": 161,
       "scorecardCount": 20,
       "features": ["Unguttable"],
       "flags": []
@@ -3862,7 +3862,7 @@
       "updatedAt": "2025-12-02T23:39:17.932Z",
       "rankDate": "",
       "documentedPicks": 58,
-      "popularity": 432,
+      "popularity": 434,
       "scorecardCount": 58,
       "features": ["Unguttable"],
       "flags": []
@@ -3878,7 +3878,7 @@
       "updatedAt": "2026-11-10T23:55:35.299Z",
       "rankDate": "2026-08-30T12:00:00.000Z",
       "documentedPicks": 32,
-      "popularity": 211,
+      "popularity": 212,
       "scorecardCount": 32,
       "features": [],
       "flags": []
@@ -3895,7 +3895,7 @@
       "rankDate": "",
       "documentedPicks": 2,
       "popularity": 10,
-      "scorecardCount": 1,
+      "scorecardCount": 2,
       "features": [],
       "flags": []
     },
@@ -3926,7 +3926,7 @@
       "updatedAt": "2026-08-07T18:15:55.484Z",
       "rankDate": "",
       "documentedPicks": 8,
-      "popularity": 73,
+      "popularity": 74,
       "scorecardCount": 8,
       "features": [],
       "flags": []
@@ -3942,7 +3942,7 @@
       "updatedAt": "2025-12-02T23:39:17.933Z",
       "rankDate": "",
       "documentedPicks": 15,
-      "popularity": 68,
+      "popularity": 69,
       "scorecardCount": 15,
       "features": [],
       "flags": []
@@ -3958,7 +3958,7 @@
       "updatedAt": "2026-09-21T23:55:52.813Z",
       "rankDate": "",
       "documentedPicks": 26,
-      "popularity": 216,
+      "popularity": 217,
       "scorecardCount": 26,
       "features": ["Unguttable"],
       "flags": []
@@ -3974,7 +3974,7 @@
       "updatedAt": "2025-12-02T23:39:17.933Z",
       "rankDate": "",
       "documentedPicks": 3,
-      "popularity": 23,
+      "popularity": 24,
       "scorecardCount": 3,
       "features": [],
       "flags": []
@@ -4068,7 +4068,7 @@
       "updatedAt": "2026-08-12T21:16:13.420Z",
       "rankDate": "",
       "documentedPicks": 4,
-      "popularity": 27,
+      "popularity": 28,
       "scorecardCount": 4,
       "features": [],
       "flags": []
@@ -4163,7 +4163,7 @@
       "updatedAt": "2025-12-02T23:39:17.933Z",
       "rankDate": "",
       "documentedPicks": 40,
-      "popularity": 382,
+      "popularity": 386,
       "scorecardCount": 40,
       "features": ["Unguttable"],
       "flags": []
@@ -4195,8 +4195,8 @@
       "updatedAt": "2025-12-02T23:39:17.933Z",
       "rankDate": "",
       "documentedPicks": 289,
-      "popularity": 1469,
-      "scorecardCount": 284,
+      "popularity": 1477,
+      "scorecardCount": 285,
       "features": [],
       "flags": []
     },
@@ -4211,7 +4211,7 @@
       "updatedAt": "2025-12-02T23:39:17.933Z",
       "rankDate": "",
       "documentedPicks": 6,
-      "popularity": 83,
+      "popularity": 84,
       "scorecardCount": 6,
       "features": [],
       "flags": []
@@ -4340,7 +4340,7 @@
       "rankDate": "",
       "documentedPicks": 6,
       "popularity": 51,
-      "scorecardCount": 5,
+      "scorecardCount": 6,
       "features": ["Tapered drivers"],
       "flags": []
     },
@@ -4513,7 +4513,7 @@
       "updatedAt": "2026-09-18T17:33:33.527Z",
       "rankDate": "",
       "documentedPicks": 8,
-      "popularity": 69,
+      "popularity": 70,
       "scorecardCount": 8,
       "features": [],
       "flags": []
@@ -4561,7 +4561,7 @@
       "updatedAt": "2025-10-25T18:24:16.784Z",
       "rankDate": "",
       "documentedPicks": 8,
-      "popularity": 59,
+      "popularity": 60,
       "scorecardCount": 8,
       "features": [],
       "flags": []
@@ -4578,6 +4578,7 @@
       "rankDate": "",
       "documentedPicks": 1,
       "popularity": 6,
+      "scorecardCount": 1,
       "features": [],
       "flags": []
     },
@@ -4624,7 +4625,7 @@
       "updatedAt": "2026-07-20T16:26:17.617Z",
       "rankDate": "",
       "documentedPicks": 13,
-      "popularity": 80,
+      "popularity": 81,
       "scorecardCount": 12,
       "features": ["Unguttable"],
       "flags": []
@@ -4925,7 +4926,7 @@
       "updatedAt": "2025-12-02T23:39:17.935Z",
       "rankDate": "",
       "documentedPicks": 2,
-      "popularity": 34,
+      "popularity": 35,
       "scorecardCount": 2,
       "features": [],
       "flags": []
@@ -5048,7 +5049,7 @@
       "updatedAt": "2025-12-02T23:39:17.935Z",
       "rankDate": "",
       "documentedPicks": 2,
-      "popularity": 20,
+      "popularity": 21,
       "scorecardCount": 2,
       "features": [],
       "flags": []
@@ -5064,7 +5065,7 @@
       "updatedAt": "2026-04-28T18:31:50.350Z",
       "rankDate": "",
       "documentedPicks": 1,
-      "popularity": 30,
+      "popularity": 31,
       "scorecardCount": 1,
       "features": [],
       "flags": []
@@ -5173,7 +5174,7 @@
       "updatedAt": "2025-12-02T23:39:17.935Z",
       "rankDate": "",
       "documentedPicks": 6,
-      "popularity": 41,
+      "popularity": 42,
       "scorecardCount": 6,
       "features": [],
       "flags": []
@@ -5330,7 +5331,7 @@
       "updatedAt": "2026-11-01T15:03:36.823Z",
       "rankDate": "",
       "documentedPicks": 2,
-      "popularity": 33,
+      "popularity": 34,
       "scorecardCount": 2,
       "features": [],
       "flags": []
@@ -5472,7 +5473,7 @@
       "updatedAt": "2026-08-15T06:29:23.923Z",
       "rankDate": "",
       "documentedPicks": 21,
-      "popularity": 79,
+      "popularity": 80,
       "scorecardCount": 21,
       "features": ["Pin-in-pin"],
       "flags": []
@@ -5519,7 +5520,7 @@
       "updatedAt": "2026-09-18T17:33:33.527Z",
       "rankDate": "",
       "documentedPicks": 10,
-      "popularity": 92,
+      "popularity": 93,
       "scorecardCount": 10,
       "features": ["Unguttable"],
       "flags": []
@@ -5535,7 +5536,7 @@
       "updatedAt": "2026-08-15T06:29:23.924Z",
       "rankDate": "",
       "documentedPicks": 6,
-      "popularity": 35,
+      "popularity": 36,
       "scorecardCount": 6,
       "features": [],
       "flags": []
@@ -5567,7 +5568,7 @@
       "updatedAt": "2025-12-02T23:39:17.936Z",
       "rankDate": "",
       "documentedPicks": 5,
-      "popularity": 21,
+      "popularity": 20,
       "scorecardCount": 5,
       "features": [],
       "flags": []
@@ -5583,7 +5584,7 @@
       "updatedAt": "2025-12-02T23:39:17.936Z",
       "rankDate": "",
       "documentedPicks": 15,
-      "popularity": 52,
+      "popularity": 51,
       "scorecardCount": 15,
       "features": [],
       "flags": []
@@ -5599,7 +5600,7 @@
       "updatedAt": "2025-12-02T23:39:17.936Z",
       "rankDate": "",
       "documentedPicks": 111,
-      "popularity": 892,
+      "popularity": 895,
       "scorecardCount": 109,
       "features": ["Unguttable"],
       "flags": []
@@ -5615,8 +5616,8 @@
       "updatedAt": "2026-04-28T18:31:50.350Z",
       "rankDate": "",
       "documentedPicks": 21,
-      "popularity": 117,
-      "scorecardCount": 20,
+      "popularity": 118,
+      "scorecardCount": 21,
       "features": [],
       "flags": []
     },
@@ -5822,7 +5823,7 @@
       "updatedAt": "2025-12-02T23:39:17.936Z",
       "rankDate": "",
       "documentedPicks": 23,
-      "popularity": 51,
+      "popularity": 52,
       "scorecardCount": 23,
       "features": [],
       "flags": []
@@ -5870,7 +5871,7 @@
       "updatedAt": "2026-07-10T19:02:09.519Z",
       "rankDate": "",
       "documentedPicks": 29,
-      "popularity": 236,
+      "popularity": 235,
       "scorecardCount": 28,
       "features": [],
       "flags": []
@@ -5902,7 +5903,7 @@
       "updatedAt": "2026-11-09T00:16:50.155Z",
       "rankDate": "",
       "documentedPicks": 8,
-      "popularity": 44,
+      "popularity": 43,
       "scorecardCount": 8,
       "features": [],
       "flags": []
@@ -6328,7 +6329,7 @@
       "updatedAt": "2025-12-02T23:39:17.938Z",
       "rankDate": "",
       "documentedPicks": 25,
-      "popularity": 171,
+      "popularity": 175,
       "scorecardCount": 25,
       "features": ["Rear tension"],
       "flags": []
@@ -6360,8 +6361,8 @@
       "updatedAt": "2025-12-02T23:39:17.938Z",
       "rankDate": "",
       "documentedPicks": 24,
-      "popularity": 263,
-      "scorecardCount": 23,
+      "popularity": 264,
+      "scorecardCount": 24,
       "features": [],
       "flags": []
     },
@@ -6376,7 +6377,7 @@
       "updatedAt": "2025-12-02T23:39:17.938Z",
       "rankDate": "",
       "documentedPicks": 8,
-      "popularity": 33,
+      "popularity": 34,
       "scorecardCount": 8,
       "features": ["Trap element"],
       "flags": []
@@ -6392,8 +6393,8 @@
       "updatedAt": "2026-09-02T00:20:11.196Z",
       "rankDate": "",
       "documentedPicks": 34,
-      "popularity": 140,
-      "scorecardCount": 33,
+      "popularity": 143,
+      "scorecardCount": 34,
       "features": [],
       "flags": []
     },
@@ -6408,7 +6409,7 @@
       "updatedAt": "2025-10-25T18:24:16.785Z",
       "rankDate": "",
       "documentedPicks": 11,
-      "popularity": 28,
+      "popularity": 29,
       "scorecardCount": 11,
       "features": [],
       "flags": []
@@ -6520,7 +6521,7 @@
       "updatedAt": "2025-12-02T23:39:17.938Z",
       "rankDate": "",
       "documentedPicks": 15,
-      "popularity": 15,
+      "popularity": 16,
       "scorecardCount": 15,
       "features": ["Barrel drivers"],
       "flags": []
@@ -6599,7 +6600,7 @@
       "updatedAt": "2026-08-12T21:16:13.422Z",
       "rankDate": "",
       "documentedPicks": 7,
-      "popularity": 20,
+      "popularity": 21,
       "scorecardCount": 7,
       "features": [],
       "flags": []
@@ -6711,7 +6712,7 @@
       "updatedAt": "2025-12-02T23:39:17.938Z",
       "rankDate": "",
       "documentedPicks": 16,
-      "popularity": 24,
+      "popularity": 25,
       "scorecardCount": 16,
       "features": [],
       "flags": []
@@ -6726,7 +6727,7 @@
       "addedAt": "2023-02-21T23:16:05.000Z",
       "updatedAt": "2025-12-02T23:39:17.939Z",
       "rankDate": "",
-      "documentedPicks": 15,
+      "documentedPicks": 16,
       "popularity": 43,
       "scorecardCount": 15,
       "features": ["Tapered drivers"],
@@ -6933,7 +6934,7 @@
       "updatedAt": "2025-12-02T23:39:17.939Z",
       "rankDate": "",
       "documentedPicks": 2,
-      "popularity": 7,
+      "popularity": 8,
       "scorecardCount": 2,
       "features": ["Pin key", "Curtain", "False gates"],
       "flags": []
@@ -7284,7 +7285,7 @@
       "updatedAt": "2026-04-28T18:31:50.352Z",
       "rankDate": "",
       "documentedPicks": 26,
-      "popularity": 63,
+      "popularity": 64,
       "scorecardCount": 26,
       "features": ["Trap element"],
       "flags": []
@@ -7331,7 +7332,7 @@
       "updatedAt": "2025-12-02T23:39:17.940Z",
       "rankDate": "",
       "documentedPicks": 7,
-      "popularity": 43,
+      "popularity": 44,
       "scorecardCount": 7,
       "features": ["Trap element"],
       "flags": []
@@ -7347,7 +7348,7 @@
       "updatedAt": "2025-12-02T23:39:17.940Z",
       "rankDate": "",
       "documentedPicks": 7,
-      "popularity": 23,
+      "popularity": 24,
       "scorecardCount": 7,
       "features": [],
       "flags": []
@@ -7504,8 +7505,8 @@
       "updatedAt": "2025-12-02T23:39:17.940Z",
       "rankDate": "",
       "documentedPicks": 72,
-      "popularity": 145,
-      "scorecardCount": 71,
+      "popularity": 146,
+      "scorecardCount": 72,
       "features": [],
       "flags": []
     },
@@ -7552,7 +7553,7 @@
       "updatedAt": "2026-12-02T23:28:49.521Z",
       "rankDate": "",
       "documentedPicks": 9,
-      "popularity": 24,
+      "popularity": 25,
       "scorecardCount": 9,
       "features": [],
       "flags": []
@@ -7709,7 +7710,7 @@
       "updatedAt": "2026-08-08T19:01:05.165Z",
       "rankDate": "",
       "documentedPicks": 5,
-      "popularity": 21,
+      "popularity": 22,
       "scorecardCount": 5,
       "features": [],
       "flags": []
@@ -7741,7 +7742,7 @@
       "updatedAt": "2026-09-14T18:20:21.354Z",
       "rankDate": "",
       "documentedPicks": 2,
-      "popularity": 7,
+      "popularity": 8,
       "scorecardCount": 2,
       "features": ["Pin-in-pin"],
       "flags": []
@@ -7757,7 +7758,7 @@
       "updatedAt": "2026-11-12T23:11:40.146Z",
       "rankDate": "",
       "documentedPicks": 19,
-      "popularity": 89,
+      "popularity": 90,
       "scorecardCount": 19,
       "features": ["Random mid tension"],
       "flags": []
@@ -7789,7 +7790,7 @@
       "updatedAt": "2025-12-02T23:39:17.941Z",
       "rankDate": "",
       "documentedPicks": 102,
-      "popularity": 249,
+      "popularity": 250,
       "scorecardCount": 99,
       "features": [],
       "flags": []
@@ -7805,8 +7806,8 @@
       "updatedAt": "2025-12-02T23:39:17.941Z",
       "rankDate": "",
       "documentedPicks": 21,
-      "popularity": 35,
-      "scorecardCount": 20,
+      "popularity": 36,
+      "scorecardCount": 21,
       "features": [],
       "flags": []
     },
@@ -7918,7 +7919,7 @@
       "rankDate": "",
       "documentedPicks": 6,
       "popularity": 10,
-      "scorecardCount": 5,
+      "scorecardCount": 6,
       "features": [],
       "flags": []
     },
@@ -7965,7 +7966,7 @@
       "updatedAt": "2025-12-02T23:39:17.942Z",
       "rankDate": "",
       "documentedPicks": 2,
-      "popularity": 49,
+      "popularity": 50,
       "scorecardCount": 2,
       "features": [],
       "flags": []
@@ -7997,7 +7998,7 @@
       "updatedAt": "2025-12-02T23:39:17.942Z",
       "rankDate": "",
       "documentedPicks": 8,
-      "popularity": 10,
+      "popularity": 11,
       "scorecardCount": 8,
       "features": [],
       "flags": []
@@ -8045,7 +8046,7 @@
       "updatedAt": "2025-12-02T23:39:17.942Z",
       "rankDate": "",
       "documentedPicks": 58,
-      "popularity": 117,
+      "popularity": 118,
       "scorecardCount": 58,
       "features": ["Partial gut"],
       "flags": []
@@ -8205,7 +8206,7 @@
       "updatedAt": "2025-12-02T23:39:17.942Z",
       "rankDate": "",
       "documentedPicks": 237,
-      "popularity": 824,
+      "popularity": 826,
       "scorecardCount": 234,
       "features": [],
       "flags": []
@@ -8253,7 +8254,7 @@
       "updatedAt": "2026-07-10T01:46:57.725Z",
       "rankDate": "",
       "documentedPicks": 12,
-      "popularity": 49,
+      "popularity": 50,
       "scorecardCount": 12,
       "features": [],
       "flags": []
@@ -8284,7 +8285,7 @@
       "updatedAt": "2026-08-07T17:09:23.732Z",
       "rankDate": "",
       "documentedPicks": 5,
-      "popularity": 9,
+      "popularity": 10,
       "scorecardCount": 5,
       "features": ["High pin count"],
       "flags": []
@@ -8364,7 +8365,7 @@
       "updatedAt": "2026-01-12T02:14:06.123Z",
       "rankDate": "",
       "documentedPicks": 23,
-      "popularity": 65,
+      "popularity": 66,
       "scorecardCount": 23,
       "features": ["Trampoline drivers"],
       "flags": []
@@ -8396,8 +8397,8 @@
       "updatedAt": "2025-12-02T23:39:17.943Z",
       "rankDate": "",
       "documentedPicks": 16,
-      "popularity": 35,
-      "scorecardCount": 15,
+      "popularity": 36,
+      "scorecardCount": 16,
       "features": [],
       "flags": []
     },
@@ -8634,7 +8635,7 @@
       "updatedAt": "2025-12-02T23:39:17.943Z",
       "rankDate": "",
       "documentedPicks": 31,
-      "popularity": 207,
+      "popularity": 208,
       "scorecardCount": 31,
       "features": [],
       "flags": []
@@ -8810,8 +8811,8 @@
       "updatedAt": "2026-09-02T04:08:49.026Z",
       "rankDate": "",
       "documentedPicks": 83,
-      "popularity": 225,
-      "scorecardCount": 82,
+      "popularity": 227,
+      "scorecardCount": 83,
       "features": ["Barrel drivers", "Serrated/threaded milling"],
       "flags": []
     },
@@ -8826,7 +8827,7 @@
       "updatedAt": "2025-12-02T23:39:17.944Z",
       "rankDate": "",
       "documentedPicks": 5,
-      "popularity": 38,
+      "popularity": 39,
       "scorecardCount": 5,
       "features": [],
       "flags": []
@@ -9081,7 +9082,7 @@
       "updatedAt": "2025-12-02T23:39:17.944Z",
       "rankDate": "",
       "documentedPicks": 14,
-      "popularity": 28,
+      "popularity": 30,
       "scorecardCount": 14,
       "features": ["Padlock", "Pin key", "Curtain", "False gates"],
       "flags": []
@@ -9130,7 +9131,7 @@
       "rankDate": "",
       "documentedPicks": 19,
       "popularity": 35,
-      "scorecardCount": 18,
+      "scorecardCount": 19,
       "features": ["Active sidebar"],
       "flags": []
     },
@@ -9258,7 +9259,7 @@
       "rankDate": "",
       "documentedPicks": 35,
       "popularity": 72,
-      "scorecardCount": 34,
+      "scorecardCount": 35,
       "features": ["Torpedo keypins", "Interactive element", "Magic DOM drivers"],
       "flags": []
     },
@@ -9305,7 +9306,7 @@
       "updatedAt": "2025-12-02T23:39:17.945Z",
       "rankDate": "",
       "documentedPicks": 7,
-      "popularity": 31,
+      "popularity": 32,
       "scorecardCount": 7,
       "features": [],
       "flags": []
@@ -9337,8 +9338,8 @@
       "updatedAt": "2025-12-02T23:39:17.945Z",
       "rankDate": "",
       "documentedPicks": 10,
-      "popularity": 11,
-      "scorecardCount": 9,
+      "popularity": 12,
+      "scorecardCount": 10,
       "features": [],
       "flags": []
     },
@@ -9512,8 +9513,8 @@
       "updatedAt": "2025-12-02T23:39:17.945Z",
       "rankDate": "",
       "documentedPicks": 51,
-      "popularity": 118,
-      "scorecardCount": 50,
+      "popularity": 119,
+      "scorecardCount": 51,
       "features": ["Some formats guttable"],
       "flags": []
     },
@@ -9528,7 +9529,7 @@
       "updatedAt": "2025-12-02T23:39:17.946Z",
       "rankDate": "",
       "documentedPicks": 13,
-      "popularity": 49,
+      "popularity": 51,
       "scorecardCount": 13,
       "features": [],
       "flags": []
@@ -9609,7 +9610,7 @@
       "rankDate": "",
       "documentedPicks": 8,
       "popularity": 29,
-      "scorecardCount": 7,
+      "scorecardCount": 8,
       "features": ["High pin count"],
       "flags": []
     },
@@ -9640,7 +9641,7 @@
       "updatedAt": "2026-07-10T19:02:09.523Z",
       "rankDate": "",
       "documentedPicks": 14,
-      "popularity": 25,
+      "popularity": 26,
       "scorecardCount": 14,
       "features": [],
       "flags": []
@@ -9672,7 +9673,7 @@
       "updatedAt": "2025-12-02T23:39:17.946Z",
       "rankDate": "",
       "documentedPicks": 40,
-      "popularity": 167,
+      "popularity": 168,
       "scorecardCount": 40,
       "features": ["Sprung sliders", "Reverse sidebar"],
       "flags": []
@@ -9782,7 +9783,7 @@
       "rankDate": "",
       "documentedPicks": 50,
       "popularity": 61,
-      "scorecardCount": 48,
+      "scorecardCount": 49,
       "features": ["High pin count"],
       "flags": []
     },
@@ -9957,7 +9958,7 @@
       "updatedAt": "2026-08-15T06:29:23.926Z",
       "rankDate": "",
       "documentedPicks": 105,
-      "popularity": 327,
+      "popularity": 329,
       "scorecardCount": 90,
       "features": ["Rotating gated keypins", "False gates", "Active sidebar"],
       "flags": []
@@ -9972,7 +9973,7 @@
       "addedAt": "2023-03-02T19:05:25.000Z",
       "updatedAt": "2026-09-18T17:33:33.530Z",
       "rankDate": "",
-      "documentedPicks": 30,
+      "documentedPicks": 31,
       "popularity": 66,
       "scorecardCount": 30,
       "features": ["Unguttable"],
@@ -10117,7 +10118,7 @@
       "updatedAt": "2025-12-02T23:39:17.947Z",
       "rankDate": "",
       "documentedPicks": 140,
-      "popularity": 247,
+      "popularity": 248,
       "scorecardCount": 125,
       "features": ["Pin-in-pin", "Interactive element"],
       "flags": []
@@ -10277,8 +10278,8 @@
       "updatedAt": "2025-12-02T23:39:17.948Z",
       "rankDate": "",
       "documentedPicks": 10,
-      "popularity": 12,
-      "scorecardCount": 9,
+      "popularity": 13,
+      "scorecardCount": 10,
       "features": [],
       "flags": []
     },
@@ -10436,8 +10437,8 @@
       "updatedAt": "2025-12-02T23:39:17.948Z",
       "rankDate": "",
       "documentedPicks": 46,
-      "popularity": 86,
-      "scorecardCount": 35,
+      "popularity": 87,
+      "scorecardCount": 36,
       "features": ["Tapered drivers", "Interactive element"],
       "flags": []
     },
@@ -10612,7 +10613,7 @@
       "updatedAt": "2025-12-02T23:39:17.949Z",
       "rankDate": "",
       "documentedPicks": 14,
-      "popularity": 86,
+      "popularity": 85,
       "scorecardCount": 13,
       "features": [],
       "flags": []
@@ -10644,7 +10645,7 @@
       "updatedAt": "2025-12-02T23:39:17.949Z",
       "rankDate": "",
       "documentedPicks": 13,
-      "popularity": 86,
+      "popularity": 87,
       "scorecardCount": 13,
       "features": ["Random mid tension", "False gates"],
       "flags": []
@@ -11064,7 +11065,7 @@
       "rankDate": "",
       "documentedPicks": 39,
       "popularity": 99,
-      "scorecardCount": 38,
+      "scorecardCount": 39,
       "features": ["Shark fin keypins", "Torpedo keypins"],
       "flags": []
     },
@@ -11079,7 +11080,7 @@
       "updatedAt": "2025-12-02T23:39:17.950Z",
       "rankDate": "",
       "documentedPicks": 24,
-      "popularity": 37,
+      "popularity": 38,
       "scorecardCount": 24,
       "features": ["Torpedo keypins"],
       "flags": []
@@ -11350,7 +11351,7 @@
       "updatedAt": "2025-12-02T23:39:17.951Z",
       "rankDate": "",
       "documentedPicks": 30,
-      "popularity": 42,
+      "popularity": 43,
       "scorecardCount": 30,
       "features": [],
       "flags": []
@@ -11493,7 +11494,7 @@
       "updatedAt": "2025-12-02T23:39:17.952Z",
       "rankDate": "",
       "documentedPicks": 4,
-      "popularity": 7,
+      "popularity": 8,
       "scorecardCount": 4,
       "features": [],
       "flags": []
@@ -11588,7 +11589,7 @@
       "updatedAt": "2026-07-11T16:21:03.608Z",
       "rankDate": "",
       "documentedPicks": 28,
-      "popularity": 34,
+      "popularity": 35,
       "scorecardCount": 28,
       "features": ["Interactive element"],
       "flags": []
@@ -12126,7 +12127,6 @@
       "rankDate": "",
       "documentedPicks": 0,
       "popularity": 2,
-      "scorecardCount": 1,
       "features": [],
       "flags": []
     },
@@ -12189,7 +12189,7 @@
       "updatedAt": "2026-11-10T02:37:46.768Z",
       "rankDate": "",
       "documentedPicks": 5,
-      "popularity": 10,
+      "popularity": 11,
       "scorecardCount": 5,
       "features": [],
       "flags": []
@@ -12205,7 +12205,7 @@
       "updatedAt": "2026-08-07T00:30:27.161Z",
       "rankDate": "",
       "documentedPicks": 3,
-      "popularity": 8,
+      "popularity": 9,
       "scorecardCount": 3,
       "features": ["Mortise", "Pin key", "Curtain", "False gates"],
       "flags": []
@@ -12302,7 +12302,7 @@
       "rankDate": "",
       "documentedPicks": 40,
       "popularity": 74,
-      "scorecardCount": 39,
+      "scorecardCount": 40,
       "features": ["Magic DOM drivers", "Sidepins", "Torpedo keypins"],
       "flags": []
     },
@@ -12333,7 +12333,7 @@
       "updatedAt": "2025-12-02T23:39:17.955Z",
       "rankDate": "",
       "documentedPicks": 4,
-      "popularity": 34,
+      "popularity": 35,
       "scorecardCount": 4,
       "features": ["Unsprung sliders", "False gates", "Active sidebar"],
       "flags": []
@@ -12397,7 +12397,7 @@
       "updatedAt": "2025-12-02T23:39:17.955Z",
       "rankDate": "",
       "documentedPicks": 1,
-      "popularity": 5,
+      "popularity": 6,
       "scorecardCount": 1,
       "features": ["False gates", "Active sidebar"],
       "flags": []
@@ -13161,7 +13161,7 @@
       "updatedAt": "2025-12-02T23:39:17.958Z",
       "rankDate": "",
       "documentedPicks": 6,
-      "popularity": 50,
+      "popularity": 52,
       "scorecardCount": 5,
       "features": ["Front/rear tension", "Disc controller", "False gates", "Bi-directional"],
       "flags": []
@@ -13269,7 +13269,7 @@
       "updatedAt": "2025-12-02T23:39:17.958Z",
       "rankDate": "",
       "documentedPicks": 20,
-      "popularity": 89,
+      "popularity": 90,
       "scorecardCount": 20,
       "features": ["Rear tension", "Disc steering system", "False gates"],
       "flags": []
@@ -13301,7 +13301,7 @@
       "updatedAt": "2026-11-10T02:37:46.769Z",
       "rankDate": "",
       "documentedPicks": 96,
-      "popularity": 206,
+      "popularity": 207,
       "scorecardCount": 96,
       "features": ["Gin spool drivers", "Tapered drivers", "Undercut milling", "Tree drivers"],
       "flags": []
@@ -13317,7 +13317,7 @@
       "updatedAt": "2025-12-02T23:39:17.958Z",
       "rankDate": "",
       "documentedPicks": 21,
-      "popularity": 65,
+      "popularity": 66,
       "scorecardCount": 20,
       "features": [
         "Unsprung sliders",
@@ -13354,8 +13354,8 @@
       "updatedAt": "2026-08-07T17:09:23.738Z",
       "rankDate": "",
       "documentedPicks": 4,
-      "popularity": 2,
-      "scorecardCount": 3,
+      "popularity": 3,
+      "scorecardCount": 4,
       "features": [],
       "flags": []
     },
@@ -13428,7 +13428,7 @@
       "updatedAt": "2025-12-02T23:39:17.958Z",
       "rankDate": "",
       "documentedPicks": 61,
-      "popularity": 134,
+      "popularity": 135,
       "scorecardCount": 60,
       "features": ["Barrel drivers", "Serrated/threaded milling", "Sidepins", "Active sidebar"],
       "flags": []
@@ -13444,7 +13444,7 @@
       "updatedAt": "2026-07-10T01:46:57.731Z",
       "rankDate": "",
       "documentedPicks": 80,
-      "popularity": 103,
+      "popularity": 104,
       "scorecardCount": 67,
       "features": ["Barrel drivers", "Serrated/threaded milling", "Active sidebar", "Sidepins"],
       "flags": []
@@ -13492,7 +13492,7 @@
       "updatedAt": "2025-12-02T23:39:17.959Z",
       "rankDate": "",
       "documentedPicks": 50,
-      "popularity": 97,
+      "popularity": 98,
       "scorecardCount": 50,
       "features": ["False gates", "Sprung sliders", "Active sidebar"],
       "flags": []
@@ -13778,7 +13778,7 @@
       "updatedAt": "2026-11-10T02:37:46.770Z",
       "rankDate": "",
       "documentedPicks": 26,
-      "popularity": 31,
+      "popularity": 32,
       "scorecardCount": 26,
       "features": ["False gates", "Active sidebar"],
       "flags": []
@@ -13811,7 +13811,7 @@
       "rankDate": "",
       "documentedPicks": 32,
       "popularity": 55,
-      "scorecardCount": 31,
+      "scorecardCount": 32,
       "features": ["False gates", "Active sidebar"],
       "flags": []
     },
@@ -13826,7 +13826,7 @@
       "updatedAt": "2026-04-29T19:34:22.724Z",
       "rankDate": "",
       "documentedPicks": 7,
-      "popularity": 41,
+      "popularity": 43,
       "scorecardCount": 7,
       "features": ["Magnetic rotors"],
       "flags": []
@@ -13842,7 +13842,7 @@
       "updatedAt": "2025-12-02T23:39:17.960Z",
       "rankDate": "",
       "documentedPicks": 1,
-      "popularity": 13,
+      "popularity": 14,
       "scorecardCount": 1,
       "features": ["False gates", "Active sidebar"],
       "flags": []
@@ -13874,7 +13874,7 @@
       "updatedAt": "2025-12-02T23:39:17.960Z",
       "rankDate": "",
       "documentedPicks": 2,
-      "popularity": 39,
+      "popularity": 40,
       "scorecardCount": 2,
       "features": ["Active sidebar", "Shutter"],
       "flags": []
@@ -13890,7 +13890,7 @@
       "updatedAt": "2025-12-02T23:39:17.960Z",
       "rankDate": "",
       "documentedPicks": 10,
-      "popularity": 31,
+      "popularity": 32,
       "scorecardCount": 10,
       "features": [],
       "flags": []
@@ -13906,7 +13906,7 @@
       "updatedAt": "2025-12-02T23:39:17.960Z",
       "rankDate": "",
       "documentedPicks": 12,
-      "popularity": 34,
+      "popularity": 35,
       "scorecardCount": 12,
       "features": [],
       "flags": []
@@ -13986,8 +13986,8 @@
       "updatedAt": "2025-12-02T23:39:17.960Z",
       "rankDate": "",
       "documentedPicks": 21,
-      "popularity": 76,
-      "scorecardCount": 20,
+      "popularity": 78,
+      "scorecardCount": 21,
       "features": ["Overmilling", "High pin count", "Torpedo keypins"],
       "flags": []
     },
@@ -14002,7 +14002,7 @@
       "updatedAt": "2025-12-02T23:39:17.960Z",
       "rankDate": "",
       "documentedPicks": 50,
-      "popularity": 110,
+      "popularity": 111,
       "scorecardCount": 47,
       "features": ["Overmilling", "High pin count", "Torpedo keypins"],
       "flags": []
@@ -14098,8 +14098,8 @@
       "updatedAt": "2025-12-02T23:39:17.961Z",
       "rankDate": "",
       "documentedPicks": 28,
-      "popularity": 41,
-      "scorecardCount": 27,
+      "popularity": 42,
+      "scorecardCount": 28,
       "features": ["High pin count", "Active sidebar"],
       "flags": []
     },
@@ -14130,7 +14130,7 @@
       "updatedAt": "2025-12-02T23:39:17.961Z",
       "rankDate": "",
       "documentedPicks": 31,
-      "popularity": 58,
+      "popularity": 59,
       "scorecardCount": 28,
       "features": ["High pin count"],
       "flags": []
@@ -14226,7 +14226,7 @@
       "updatedAt": "2025-12-02T23:39:17.961Z",
       "rankDate": "",
       "documentedPicks": 11,
-      "popularity": 27,
+      "popularity": 26,
       "scorecardCount": 10,
       "features": ["High pin count"],
       "flags": []
@@ -14401,7 +14401,7 @@
       "updatedAt": "2025-12-02T23:39:17.962Z",
       "rankDate": "",
       "documentedPicks": 3,
-      "popularity": 80,
+      "popularity": 81,
       "scorecardCount": 3,
       "features": ["Active sidebar", "False gates", "Partial gut"],
       "flags": []
@@ -14521,7 +14521,7 @@
       "rankDate": "",
       "documentedPicks": 10,
       "popularity": 39,
-      "scorecardCount": 9,
+      "scorecardCount": 10,
       "features": [],
       "flags": []
     },
@@ -14536,7 +14536,7 @@
       "updatedAt": "2025-12-02T23:39:17.962Z",
       "rankDate": "",
       "documentedPicks": 10,
-      "popularity": 59,
+      "popularity": 60,
       "scorecardCount": 10,
       "features": [],
       "flags": []
@@ -14606,7 +14606,7 @@
       "rankDate": "",
       "documentedPicks": 19,
       "popularity": 53,
-      "scorecardCount": 18,
+      "scorecardCount": 19,
       "features": ["High pin count"],
       "flags": []
     },
@@ -14803,7 +14803,7 @@
       "updatedAt": "2026-04-23T19:21:19.772Z",
       "rankDate": "",
       "documentedPicks": 3,
-      "popularity": 46,
+      "popularity": 47,
       "scorecardCount": 3,
       "features": ["Reverse sidebar"],
       "flags": []
@@ -14820,7 +14820,7 @@
       "rankDate": "",
       "documentedPicks": 3,
       "popularity": 3,
-      "scorecardCount": 2,
+      "scorecardCount": 3,
       "features": [],
       "flags": ["Under Review ⚑"]
     },
@@ -14835,7 +14835,7 @@
       "updatedAt": "2025-12-02T23:39:17.964Z",
       "rankDate": "",
       "documentedPicks": 4,
-      "popularity": 11,
+      "popularity": 12,
       "scorecardCount": 4,
       "features": [],
       "flags": ["Under Review ⚑"]
@@ -15998,7 +15998,8 @@
       "updatedAt": "2026-10-12T23:33:54.537Z",
       "rankDate": "2026-10-12T23:33:54.100Z",
       "documentedPicks": 1,
-      "popularity": 1,
+      "popularity": 2,
+      "scorecardCount": 1,
       "features": [],
       "flags": []
     },
@@ -16029,7 +16030,7 @@
       "updatedAt": "2026-10-12T23:33:54.538Z",
       "rankDate": "2026-10-12T23:33:54.100Z",
       "documentedPicks": 0,
-      "popularity": 1,
+      "popularity": 2,
       "features": [],
       "flags": []
     },
@@ -16044,7 +16045,7 @@
       "updatedAt": "2026-10-12T23:33:54.538Z",
       "rankDate": "2026-10-12T23:33:54.100Z",
       "documentedPicks": 0,
-      "popularity": 0,
+      "popularity": 1,
       "features": [],
       "flags": []
     },
@@ -16106,7 +16107,7 @@
       "updatedAt": "2026-10-12T23:33:54.538Z",
       "rankDate": "2026-10-12T23:33:54.100Z",
       "documentedPicks": 0,
-      "popularity": 0,
+      "popularity": 1,
       "features": [],
       "flags": []
     },
@@ -16181,7 +16182,7 @@
       "updatedAt": "2026-11-12T23:11:40.157Z",
       "rankDate": "2026-10-12T23:33:54.100Z",
       "documentedPicks": 0,
-      "popularity": 1,
+      "popularity": 2,
       "features": [],
       "flags": []
     },
@@ -17266,6 +17267,7 @@
       "rankDate": "2026-10-12T23:33:54.102Z",
       "documentedPicks": 1,
       "popularity": 1,
+      "scorecardCount": 1,
       "features": [],
       "flags": []
     },
@@ -17356,7 +17358,8 @@
       "updatedAt": "2026-10-12T23:33:54.543Z",
       "rankDate": "2026-10-12T23:33:54.102Z",
       "documentedPicks": 1,
-      "popularity": 0,
+      "popularity": 1,
+      "scorecardCount": 1,
       "features": [],
       "flags": []
     },
@@ -17371,7 +17374,7 @@
       "updatedAt": "2026-10-12T23:33:54.543Z",
       "rankDate": "2026-10-12T23:33:54.102Z",
       "documentedPicks": 0,
-      "popularity": 0,
+      "popularity": 1,
       "features": [],
       "flags": []
     },
@@ -17386,7 +17389,7 @@
       "updatedAt": "2026-08-15T00:41:08.312Z",
       "rankDate": "",
       "documentedPicks": 0,
-      "popularity": 0,
+      "popularity": 1,
       "features": [],
       "flags": []
     },
@@ -17401,7 +17404,7 @@
       "updatedAt": "2026-10-12T23:33:54.543Z",
       "rankDate": "2026-10-12T23:33:54.102Z",
       "documentedPicks": 0,
-      "popularity": 1,
+      "popularity": 2,
       "features": [],
       "flags": []
     },
@@ -17523,7 +17526,7 @@
       "updatedAt": "2026-10-12T23:33:54.544Z",
       "rankDate": "2026-10-12T23:33:54.102Z",
       "documentedPicks": 0,
-      "popularity": 1,
+      "popularity": 2,
       "features": [],
       "flags": []
     },
@@ -17676,7 +17679,7 @@
       "updatedAt": "2026-08-10T01:32:59.274Z",
       "rankDate": "",
       "documentedPicks": 0,
-      "popularity": 5,
+      "popularity": 6,
       "scorecardCount": 1,
       "features": ["Swappable bitting"],
       "flags": ["Under Review ⚑"]
@@ -17753,8 +17756,8 @@
       "updatedAt": "2026-10-24T05:11:58.075Z",
       "rankDate": "2026-10-18T20:40:29.058Z",
       "documentedPicks": 2,
-      "popularity": 3,
-      "scorecardCount": 1,
+      "popularity": 4,
+      "scorecardCount": 2,
       "features": [],
       "flags": []
     },
@@ -17921,8 +17924,9 @@
       "addedAt": "2023-05-05T09:46:31.000Z",
       "updatedAt": "2026-08-16T17:42:10.053Z",
       "rankDate": "",
-      "documentedPicks": 0,
-      "popularity": 4,
+      "documentedPicks": 1,
+      "popularity": 5,
+      "scorecardCount": 1,
       "features": [],
       "flags": ["Under Review ⚑"]
     },
@@ -17969,6 +17973,7 @@
       "rankDate": "",
       "documentedPicks": 1,
       "popularity": 1,
+      "scorecardCount": 1,
       "features": [],
       "flags": []
     },
@@ -18119,7 +18124,7 @@
       "updatedAt": "2026-12-02T23:28:49.532Z",
       "rankDate": "2026-10-12T23:33:54.103Z",
       "documentedPicks": 0,
-      "popularity": 1,
+      "popularity": 2,
       "features": [],
       "flags": []
     },
@@ -18262,7 +18267,8 @@
       "updatedAt": "2026-10-12T23:33:54.546Z",
       "rankDate": "2026-10-12T23:33:54.103Z",
       "documentedPicks": 1,
-      "popularity": 0,
+      "popularity": 1,
+      "scorecardCount": 1,
       "features": [],
       "flags": []
     },
@@ -18733,7 +18739,7 @@
       "updatedAt": "2026-10-27T05:55:43.304Z",
       "rankDate": "2026-10-27T05:55:42.869Z",
       "documentedPicks": 0,
-      "popularity": 1,
+      "popularity": 2,
       "features": [],
       "flags": []
     },
@@ -18812,7 +18818,7 @@
       "rankDate": "",
       "documentedPicks": 3,
       "popularity": 2,
-      "scorecardCount": 2,
+      "scorecardCount": 3,
       "features": [],
       "flags": ["Under Review ⚑"]
     },
@@ -18843,7 +18849,7 @@
       "updatedAt": "2025-12-02T23:39:17.969Z",
       "rankDate": "",
       "documentedPicks": 4,
-      "popularity": 14,
+      "popularity": 15,
       "scorecardCount": 4,
       "features": ["Rear tension"],
       "flags": []
@@ -19567,7 +19573,7 @@
   ],
   "memberBelts": [
     { "platform": "Discord", "counts": [424, 770, 1468, 731, 364, 168, 112, 77, 193] },
-    { "platform": "Reddit", "counts": [1338, 2349, 3242, 1229, 443, 179, 105, 73, 156] }
+    { "platform": "Reddit", "counts": [1338, 2351, 3242, 1229, 443, 179, 105, 73, 156] }
   ],
   "sources": {
     "stats": "https://assets.lpubelts.com/data/collectionStatsCurrent.json",
