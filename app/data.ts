@@ -24,7 +24,7 @@ export type LockRecord = {
   };
 };
 
-export const profileSnapshotDate = "December 12, 2026 · 1:23 AM EST";
+export const profileSnapshotDate = "December 13, 2026 · 12:05 AM EST";
 
 export const profileCollectionsSnapshot: Record<string, string[]> = {
   own: [
