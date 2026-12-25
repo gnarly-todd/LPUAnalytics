@@ -1,4 +1,4 @@
-const RELAY_ORIGIN = "https://todd-lpu-profile-relay.nicelife70117.chatgpt.site";
+const RELAY_ORIGIN = "https://todd-lpu-profile-relay.nice-life.chatgpt.site";
 const RESUME_DELAY_MS = 2_000;
 const RETRY_MIN_MS = 5_000;
 const RETRY_MAX_MS = 60_000;

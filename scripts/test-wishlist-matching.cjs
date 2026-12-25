@@ -125,6 +125,10 @@ assert.equal(
   compact(matchWishlistOwners(largeActive, largeCandidates)),
   compact(reference(largeActive, largeCandidates)),
 );
+const compactOwners = largeCandidates.map((p) => ({
+  ...p, locks: [], ownedIds: p.locks.filter((lock) => lock.status === "Owned").flatMap((lock) => [lock.id, lock.id]),
+}));
+assert.equal(compact(matchWishlistOwners(largeActive, compactOwners)), compact(reference(largeActive, largeCandidates)));
 console.log(
   "PASS: indexed wishlist matching preserves results, exclusions, owner ordering, duplicate handling, and ranked overlap counts.",
 );

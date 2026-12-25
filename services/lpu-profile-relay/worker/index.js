@@ -94,7 +94,7 @@ export function createRelay({ fetchUpstream = fetch, now = Date.now, sleep = (ms
 
 
 // Durable scans: only an authenticated background runner can advance the queue.
-const SCAN_ORIGIN = "https://todd-lpu-profile-relay.nicelife70117.chatgpt.site";
+const SCAN_ORIGIN = "https://todd-lpu-profile-relay.nice-life.chatgpt.site";
 const SCAN_TTL = 7 * 86400_000;
 // The leaderboard still lists this account, but its public profile is gone.
 // Match by ID: another, working account has the same display name.
@@ -230,8 +230,8 @@ export function createScanQueue({ readProfile, now = Date.now, authorize = autho
           let rateAt = 0, pauseReason = "";
           const batch = pending.splice(0, Math.min(SCAN_CONCURRENCY, maxProfiles - processed));
           const toFetch = (await Promise.all(batch.map(async ownerId => {
-            const saved = await read(bucket, `owners/${ownerId}`);
-            if (!job.force && isFresh(saved)) { done.add(ownerId); job.cached++; cacheHits++; return null; }
+            const saved = job.force ? null : await read(bucket, `owners/${ownerId}`);
+            if (isFresh(saved)) { done.add(ownerId); job.cached++; cacheHits++; return null; }
             return ownerId;
           }))).filter(Boolean);
           processed += batch.length - toFetch.length;
@@ -302,7 +302,7 @@ export function createScanQueue({ readProfile, now = Date.now, authorize = autho
     async fetch(request, env, ctx) {
       const url = new URL(request.url);
       const origin = request.headers.get("origin");
-      const allowed = !origin || ["https://gnarly-todd.github.io", "https://todd-lock-analytics.nicelife70117.chatgpt.site", "http://terminal.local:4173", SCAN_ORIGIN].includes(origin);
+      const allowed = !origin || [GITHUB_ORIGIN, "https://todd-lock-analytics.nice-life.chatgpt.site", "http://terminal.local:4173", SCAN_ORIGIN].includes(origin);
       const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...(allowed && origin ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" } : {}) };
       const reply = (body, status = 200) => Response.json(body, { status, headers });
       if (!allowed) return reply({ message: "Origin not allowed." }, 403);
@@ -329,7 +329,7 @@ export function createScanQueue({ readProfile, now = Date.now, authorize = autho
         const text = await request.text();
         if (text.length > 2_000_000) return reply({ message: "Scan request is too large." }, 413);
         let body; try { body = JSON.parse(text); } catch { return reply({ message: "Invalid scan request." }, 400); }
-        if (!validJob(body.id) || !Array.isArray(body.ids) || !body.ids.length || !body.ids.every(validId) || typeof body.force !== "boolean") return reply({ message: "Valid public profile IDs are required." }, 400);
+        if (!validJob(body?.id) || !Array.isArray(body.ids) || !body.ids.length || !body.ids.every(validId) || typeof body.force !== "boolean") return reply({ message: "Valid public profile IDs are required." }, 400);
         const storedJob = await read(bucket, `jobs/${body.id}`);
         if (storedJob) {
           const existing = eligibleScanJob(storedJob);
@@ -381,7 +381,7 @@ export function createScanQueue({ readProfile, now = Date.now, authorize = autho
       const cancelled = await bucket.head(`cancelled/${id}`);
       const cooldown = await read(bucket, "state/scan-cooldown");
       const runner = await read(bucket, "state/scan-runner");
-      return reply({ runnerLastSeenAt: runner?.checkedAt || 0, id, state: cancelled ? "cancelled" : (cooldown?.retryAt > now() && !["complete", "cancelled"].includes(job.state) ? "cooldown" : job.state), total: job.ids.length, processed: job.done.length + Object.keys(job.errors).length, fresh: job.fresh, cached: job.cached, errors: job.errors, retryAt: Math.max(job.retryAt || 0, cooldown?.retryAt || 0), updatedAt: job.updatedAt, snapshots, nextCursor: cursor + rawPage.length, hasMore: cursor + rawPage.length < storedJob.done.length });
+      return reply({ runnerLastSeenAt: runner?.checkedAt || 0, id, state: cancelled ? "cancelled" : (cooldown?.retryAt > now() && !["complete", "cancelled"].includes(job.state) ? "cooldown" : job.state), total: job.ids.length, processed: job.done.length + Object.keys(job.errors).length, fresh: job.fresh, cached: job.cached, errors: job.errors, retryAt: cancelled || ["complete", "cancelled"].includes(job.state) ? 0 : Math.max(job.retryAt || 0, cooldown?.retryAt || 0), updatedAt: job.updatedAt, snapshots, nextCursor: cursor + rawPage.length, hasMore: cursor + rawPage.length < storedJob.done.length });
     },
   };
 }

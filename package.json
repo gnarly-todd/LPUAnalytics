@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vinext build",
+    "build:both": "npm run typecheck && npm test && npm run build:pages && npm run build",
     "build:pages": "vite build --config vite.github-pages.config.ts",
     "refresh:data": "node scripts/refresh-profile.mjs",
     "start": "wrangler dev --config dist/server/wrangler.json",

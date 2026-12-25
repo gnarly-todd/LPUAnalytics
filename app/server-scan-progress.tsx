@@ -101,14 +101,16 @@ export default function ServerScanStatus({
         </>
       ) : (
         <p>
-          {state === "submitting"
+          {state === "reconnecting" && !progress
+            ? "Reconnecting to confirm your scan. Keep the page open until the server responds."
+            : state === "submitting"
             ? "Sending your request. Wait for server confirmation before locking your phone."
             : state === "cancelled"
               ? "Server scan stopped."
               : "Waiting for the first server progress update…"}
         </p>
       )}
-      {busy && state !== "submitting" && (
+      {busy && state !== "submitting" && (progress || state !== "reconnecting") && (
         <p>
           {state === "reconnecting"
             ? "Connection interrupted. Showing the last received progress; your scan remains queued on the server. "

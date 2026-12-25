@@ -1,5 +1,5 @@
 import { pathToFileURL } from "node:url";
-const origin = "https://todd-lpu-profile-relay.nicelife70117.chatgpt.site";
+const origin = "https://todd-lpu-profile-relay.nice-life.chatgpt.site";
 export async function drainScans({ check, wait = ms => new Promise(resolve => setTimeout(resolve, ms)), now = Date.now, durationMs = 150 * 60_000 }) {
   const deadline = now() + durationMs;
   let pending = true;

@@ -5,6 +5,7 @@ export type WishlistProfile = {
   name: string;
   url: string;
   locks: LockRecord[];
+  ownedIds?: readonly string[];
   refreshedAt: string;
 };
 
@@ -28,14 +29,15 @@ export function matchWishlistOwners(active: WishlistProfile, candidates: Wishlis
   const ownersByLock = new Map(wishlist.map((lock) => [lock.id, [] as WishlistProfile[]]));
   profiles.sort((a, b) => a.name.localeCompare(b.name));
   for (const profile of profiles) {
-    const seen = new Set<string>();
-    for (const lock of profile.locks) {
-      if (lock.status !== "Owned" || seen.has(lock.id)) continue;
-      const owners = ownersByLock.get(lock.id);
-      if (owners) {
-        owners.push(profile);
-        seen.add(lock.id);
-      }
+    // Owners are visited once, so only the last entry can be a duplicate.
+    const add = (id: string) => {
+      const owners = ownersByLock.get(id);
+      if (owners && owners[owners.length - 1] !== profile) owners.push(profile);
+    };
+    if (profile.ownedIds) {
+      for (const id of profile.ownedIds) add(id);
+    } else {
+      for (const lock of profile.locks) if (lock.status === "Owned") add(lock.id);
     }
   }
   return wishlist
@@ -75,8 +77,7 @@ export function sortWishlistRows(
   sort: WishlistSort,
   demand: Record<string, number> = {},
 ) {
-  const compareText = (a: string, b: string) =>
-    a.localeCompare(b, "en", { numeric: true, sensitivity: "base" });
+  const compareText = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
   const compareLocks = (a: LockRecord, b: LockRecord) =>
     compareText(a.name, b.name) ||
     compareText(a.version ?? "", b.version ?? "") ||

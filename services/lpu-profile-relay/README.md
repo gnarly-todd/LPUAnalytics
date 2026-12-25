@@ -1,6 +1,6 @@
 # Public profile relay
 
-Production: https://todd-lpu-profile-relay.nicelife70117.chatgpt.site
+Production: https://todd-lpu-profile-relay.nice-life.chatgpt.site
 
 GitHub Pages calls `GET /api/lpu-user?userId=<public-profile-id>` on this service. The service reads the public LPU user API from its server and allows browser reads from `https://gnarly-todd.github.io`. No account tokens or other credentials are included in the client.
 

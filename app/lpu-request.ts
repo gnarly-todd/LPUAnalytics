@@ -1,5 +1,6 @@
 // LPU's user API is shared by profile controls and the background owner scan.
 // Honor the provider’s cooldown across tabs and both profile and owner requests.
+export const RELAY_ORIGIN = "https://todd-lpu-profile-relay.nice-life.chatgpt.site";
 const STATE_KEY = "lpu-request-budget-v1";
 const WINDOW_MS = 20 * 60 * 1000;
 type Budget = { retryAt: number };
@@ -9,7 +10,7 @@ function readBudget(): Budget {
   try {
     if (typeof window !== "undefined") {
       const stored = JSON.parse(window.localStorage.getItem(STATE_KEY) || "null");
-      if (stored && Number.isFinite(stored.retryAt)) memory = { retryAt: stored.retryAt };
+      if (stored && Number.isFinite(stored.retryAt)) memory = { retryAt: Math.max(memory.retryAt, stored.retryAt) };
     }
   } catch {
     /* In-memory protection still works when storage is unavailable. */
@@ -63,7 +64,7 @@ export async function fetchLpuUser(id: string, signal?: AbortSignal): Promise<Re
     !window.location.hostname.endsWith("github.io");
   if (!/^[A-Za-z0-9_-]{20,128}$/.test(id)) throw new Error("Enter a valid public LPU user ID.");
   const requestUrl = githubPages
-    ? `https://todd-lpu-profile-relay.nicelife70117.chatgpt.site/api/lpu-user?userId=${encodeURIComponent(id)}`
+    ? `${RELAY_ORIGIN}/api/lpu-user?userId=${encodeURIComponent(id)}`
     : proxied
       ? `/api/lpu-user?userId=${encodeURIComponent(id)}`
       : `https://api.lpubelts.com/api/v1/users/${encodeURIComponent(id)}`;
@@ -104,21 +105,30 @@ export async function fetchLpuUser(id: string, signal?: AbortSignal): Promise<Re
 
 // Persist full snapshots across tabs and reloads; timestamps stay unchanged.
 export function readProfileCache<T extends { id: string; locks: unknown[] }>(id: string): T | null {
+  // A full persistent store can mask a newer session-only snapshot.
+  // Legacy records have no savedAt and remain readable.
+  let newest: T | null = null;
+  let savedAt = -1;
   for (const storageName of ["localStorage", "sessionStorage"] as const) {
     try {
       const value = JSON.parse(window[storageName].getItem(`lpu-profile-${id}`) || "null");
-      if (value?.id === id && Array.isArray(value.locks)) return value as T;
+      const time = Number.isFinite(value?.savedAt) ? value.savedAt : 0;
+      if (value?.id === id && Array.isArray(value.locks) && time > savedAt) {
+        newest = value as T;
+        savedAt = time;
+      }
     } catch {
       /* Try the other cache. */
     }
   }
-  return null;
+  return newest;
 }
 
 export function writeProfileCache(profile: { id: string; locks: unknown[] }) {
+  const body = JSON.stringify({ ...profile, savedAt: Date.now() });
   for (const storageName of ["localStorage", "sessionStorage"] as const) {
     try {
-      window[storageName].setItem(`lpu-profile-${profile.id}`, JSON.stringify(profile));
+      window[storageName].setItem(`lpu-profile-${profile.id}`, body);
     } catch {
       /* A full or disabled cache must not break add/edit/refresh. */
     }

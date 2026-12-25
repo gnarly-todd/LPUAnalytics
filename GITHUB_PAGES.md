@@ -2,6 +2,22 @@
 
 This project includes a static GitHub Pages build alongside the existing ChatGPT Sites build. The Pages version uses the same React dashboard and lock data.
 
+## Verify both builds from a clean checkout
+
+Use Node 22.13 or newer. Run `npm ci`, then `npm run build:both`. This runs
+type checking and the regression suite before building the static site
+(`dist-pages/index.html`) and the ChatGPT Site (`dist/server/index.js`).
+For a local build using the production repository path, set
+`GITHUB_REPOSITORY=gnarly-todd/LPUAnalytics` before building.
+
+GitHub Pages deploys from Actions. Publish the hosted build separately using
+the root hosting manifest. The public profile relay has its own manifest and
+build under `services/lpu-profile-relay`; its storage and secrets stay on the
+host. The Cloudflare scheduler is independently deployed. If a Site hostname
+changes, update both browser and scheduler URLs, the relay origin allowlist
+and the manual runner audience together. Verify both origins and check that
+the runner timestamp advances on `/api/owner-scans/health`.
+
 ## 1. Create the GitHub repository
 
 1. Sign in to GitHub and select **New repository**.

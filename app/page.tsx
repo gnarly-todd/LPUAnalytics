@@ -1611,7 +1611,6 @@ function HomeContent() {
       .then((loaded) => {
         setActiveProfile(loaded);
         setDisplayedSnapshotDate(loaded.refreshedAt);
-        writeProfileCache(loaded);
       })
       .catch((error: unknown) => {
         setProfileError(
@@ -1803,7 +1802,6 @@ function HomeContent() {
     setRefreshMessage(`Refreshing ${profile.name} from LPU…`);
     try {
       const loaded = await fetchLpuProfile(profile.url);
-      writeProfileCache(loaded);
       setActiveProfile(loaded);
       setDisplayedSnapshotDate(loaded.refreshedAt);
       setLoadNotice("");
@@ -1983,7 +1981,6 @@ function HomeContent() {
 
       saveAddedProfiles(nextProfiles);
       profileStorage.setItem(ACTIVE_PROFILE_KEY, nextActiveId);
-      writeProfileCache(loaded);
       if (addWithoutViewing) {
         setSavedProfiles(nextProfiles);
         setEditingProfile(null);

@@ -147,6 +147,15 @@ const url = `https://test.chatgpt.site/api/lpu-profile?url=${encodeURIComponent(
     [`/api/lpu-user?userId=${id}`],
     "Hosted browser requests stay on the same origin",
   );
+  // A successful refresh in sessionStorage must win over a stale local copy.
+  const session = new Map();
+  const fallback = environment(async () => { throw Error("unexpected request"); }, {
+    localStorage: { getItem: () => JSON.stringify({ id, locks: ["old"] }), setItem() { throw Error("full"); } },
+    sessionStorage: { getItem: key => session.get(key), setItem: (key, value) => session.set(key, value) },
+  })("app/lpu-request.ts");
+  assert.equal(fallback.readProfileCache(id).locks[0], "old");
+  fallback.writeProfileCache({ id, locks: ["new"] });
+  assert.equal(fallback.readProfileCache(id).locks[0], "new");
   const githubCalls = [];
   const github = environment(
     async (url) => {
@@ -164,7 +173,7 @@ const url = `https://test.chatgpt.site/api/lpu-profile?url=${encodeURIComponent(
   await github("app/lpu-request.ts").fetchLpuUser(id);
   assert.deepEqual(
     githubCalls,
-    [`https://todd-lpu-profile-relay.nicelife70117.chatgpt.site/api/lpu-user?userId=${id}`],
+    [`https://todd-lpu-profile-relay.nice-life.chatgpt.site/api/lpu-user?userId=${id}`],
     "GitHub Pages uses the controlled public-profile relay",
   );
   const limited = environment(

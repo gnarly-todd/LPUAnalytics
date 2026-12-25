@@ -191,14 +191,10 @@ export function snapshotProfile(snapshot: OwnerSnapshot): WishlistProfile {
     name: snapshot.name,
     url: `https://lpubelts.com/#/profile/${snapshot.id}?name=${encodeURIComponent(snapshot.name)}`,
     refreshedAt: new Date(snapshot.fetchedAt).toISOString(),
-    locks: snapshot.own.map((id) => ({
-      id,
-      name: id,
-      status: "Owned",
-      belt: "Unranked",
-      picked: false,
-      mechanisms: [],
-    })),
+    // Avoid allocating a placeholder lock and mechanisms array for every
+    // item in a large scan. Matching and exports only need the owned IDs.
+    ownedIds: snapshot.own,
+    locks: [],
   };
 }
 

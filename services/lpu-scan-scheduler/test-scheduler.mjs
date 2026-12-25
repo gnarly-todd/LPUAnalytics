@@ -45,7 +45,7 @@ const scheduler = createScheduler(
       calls++;
       assert.equal(
         url,
-        "https://todd-lpu-profile-relay.nicelife70117.chatgpt.site/api/owner-scans/tick",
+        "https://todd-lpu-profile-relay.nice-life.chatgpt.site/api/owner-scans/tick",
       );
       assert.equal(init.headers.Authorization, `Bearer ${tickSecret}`);
       if (result === "offline") throw new Error("Network unavailable");

@@ -1,0 +1,1 @@
+{"name":"todd-lpu-profile-relay","private":true,"type":"module","scripts":{"test":"node scripts/test-relay.mjs","build":"bash scripts/build.sh"}}

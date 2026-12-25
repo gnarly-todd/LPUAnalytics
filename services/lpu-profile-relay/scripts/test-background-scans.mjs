@@ -29,8 +29,14 @@ const queue = createScanQueue({ now: () => now, authorize: async () => true, rea
   if (limited && calls > 6) return { status: 429, body: { retryAt: now + 1200_000 } };
   return { status: 200, fetchedAt: now, body: { data: { userId: id, displayName: `Owner ${id}`, collections: { own: ["wanted-lock"] } } } };
 } });
-const origin = "https://todd-lpu-profile-relay.nicelife70117.chatgpt.site";
+const origin = "https://todd-lpu-profile-relay.nice-life.chatgpt.site";
 const api = (path, init) => queue.fetch(new Request(origin + path, init), { BUCKET: bucket });
+for (const site of ["https://gnarly-todd.github.io", "https://todd-lock-analytics.nice-life.chatgpt.site", "https://untrusted.example"]) {
+  const response = await api("/api/owner-scans", { method: "OPTIONS", headers: { Origin: site } });
+  const allowed = site !== "https://untrusted.example";
+  assert.equal(response.status, allowed ? 204 : 403);
+  assert.equal(response.headers.get("access-control-allow-origin"), allowed ? site : null);
+}
 const tick = async () => (await api("/api/owner-scans/tick", { method: "POST" })).json();
 const ids = Array.from({ length: 450 }, (_, i) => `background-owner-id-${String(i).padStart(4,"0")}`);
 let failNextPoll = false;
@@ -46,7 +52,7 @@ function client(requestApi = api) {
       if (failNextPoll && url.includes("cursor=")) { failNextPoll = false; return Promise.reject(new Error("Connection discarded during lock")); }
       return requestApi(url.replace(origin, ""), init);
     },
-    require: name => name === "./lpu-request" ? { LpuRateLimitError: RateError } : { isExcludedOwner: id => id === "cLfKbWZnfGVAqIb18AoR7cjtr323", hydrateOwnerCache: async () => {}, readOwnerCache: id => snapshots.get(id), writeOwnerCache: async snapshot => snapshots.set(snapshot.id, snapshot) },
+    require: name => name === "./lpu-request" ? { LpuRateLimitError: RateError, RELAY_ORIGIN: origin } : { isExcludedOwner: id => id === "cLfKbWZnfGVAqIb18AoR7cjtr323", hydrateOwnerCache: async () => {}, readOwnerCache: id => snapshots.get(id), writeOwnerCache: async snapshot => snapshots.set(snapshot.id, snapshot) },
   });
   return module.exports;
 }
@@ -79,7 +85,12 @@ const beforeReturn = calls;
 let restored;
 failNextPoll = true;
 browser.setTimeout = (callback, ms) => setTimeout(callback, Math.min(ms, 10));
-await client().loadCloudOwnerSnapshots("selected-profile", candidates, { signal: new AbortController().signal, onProgress: p => restored = p });
+let advances = 0;
+await client((path, init) => {
+  if (path.includes("action=advance")) advances++;
+  return api(path, init);
+}).loadCloudOwnerSnapshots("selected-profile", candidates, { signal: new AbortController().signal, onProgress: p => restored = p });
+assert.equal(advances, 1, "Paging through completed results must not start redundant batches");
 assert.equal(restored.snapshots.length, 450);
 assert.equal(restored.serverProgress.total, 450);
 assert.equal(restored.serverProgress.processed, 450);

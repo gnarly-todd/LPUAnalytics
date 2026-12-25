@@ -7,8 +7,8 @@ import {
   type OwnerScanProgress,
   type TopOwner,
 } from "./top-owner-profiles";
-import { LpuRateLimitError } from "./lpu-request";
-const ENDPOINT = "https://todd-lpu-profile-relay.nicelife70117.chatgpt.site/api/owner-scans";
+import { LpuRateLimitError, RELAY_ORIGIN } from "./lpu-request";
+const ENDPOINT = `${RELAY_ORIGIN}/api/owner-scans`;
 type CloudStatus = {
   id: string;
   state: string;
@@ -230,7 +230,10 @@ export async function loadCloudOwnerSnapshots(
           if (reason.status === 404) clearScan(profileId);
           throw reason;
         }
-        if (latestStatus) publish({ ...latestStatus, state: "reconnecting" });
+        // Submission can lose its connection before the first status response.
+        publish(latestStatus ? { ...latestStatus, state: "reconnecting" } : {
+          state: "reconnecting", processed: 0, cached: 0, fresh: 0, errors: {}, retryAt: 0,
+        });
         // Safari can discard an in-flight request while the phone is locked.
         // Reconnect to the same durable job without starting another scan.
         await waitForUpdate(signal);
@@ -255,7 +258,9 @@ export async function loadCloudOwnerSnapshots(
   while (!signal.aborted) {
     // Nudge a bounded server batch immediately while the page is available.
     // The durable runner continues the rest when the browser is suspended.
-    if (!latestStatus?.retryAt || latestStatus.retryAt <= Date.now()) {
+    // Catch-up pages already have results. Avoid waking the runner again
+    // for every 25 owners when Safari returns from suspension.
+    if (!latestStatus?.hasMore && (!latestStatus?.retryAt || latestStatus.retryAt <= Date.now())) {
       await request(`${ENDPOINT}/${job.id}?action=advance`, { method: "POST", signal }).catch(
         (reason) => {
           if (signal.aborted) throw reason;
@@ -266,7 +271,8 @@ export async function loadCloudOwnerSnapshots(
     if (
       !Array.isArray(status.snapshots) ||
       !Number.isSafeInteger(status.nextCursor) ||
-      status.nextCursor < cursor
+      status.nextCursor < cursor ||
+      (status.hasMore && status.nextCursor === cursor)
     )
       throw new Error("Background scan returned invalid progress.");
     for (const snapshot of status.snapshots as OwnerSnapshot[]) {
