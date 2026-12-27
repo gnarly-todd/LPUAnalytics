@@ -7,7 +7,7 @@ const file = new URL("../app/community-insights-data.json", import.meta.url);
 const snapshot = JSON.parse(await readFile(file, "utf8"));
 let ownership;
 try {
-  const res = await fetch(INSIGHT_SOURCES.ownership, { signal: AbortSignal.timeout(8000) });
+  const res = await fetch(INSIGHT_SOURCES.ownership, { signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`LPU returned ${res.status}`);
   ownership = ownershipSnapshot(await res.json());
 } catch (error) {

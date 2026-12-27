@@ -1039,7 +1039,7 @@ function Timeline() {
           return <span key={first.belt}>
             <strong>{days} {days === 1 ? "day" : "days"}</strong>{" "}{first.belt} → {last.belt}
           </span>;
-        })
+        })}
       </div>
     </article>
   );
