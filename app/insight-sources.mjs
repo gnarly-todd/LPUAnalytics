@@ -1,4 +1,5 @@
 export const INSIGHT_SOURCES = {
+  ownership: "https://api.lpubelts.com/api/v1/stats/collections/locks/own",
   stats: "https://assets.lpubelts.com/data/collectionStatsCurrent.json",
   catalog:
     "https://raw.githubusercontent.com/Lockpickers-United/lpu-belt-explorer/main/apps/web/src/data/data.json",
@@ -18,6 +19,23 @@ const strings = (value) =>
   Array.isArray(value)
     ? [...new Set(value.filter((item) => typeof item === "string" && item.trim()))]
     : [];
+
+// The aggregate API includes profiles outside the named leaderboard. Never
+// substitute scanned matches or treat an absent ID as a published zero.
+export function ownershipSnapshot(response) {
+  const rows = response?.data?.locks;
+  if (!Array.isArray(rows)) return undefined;
+  const counts = new Map();
+  for (const row of rows) {
+    if (text(row?.id) && Number.isSafeInteger(row.ownCount) && row.ownCount >= 0)
+      counts.set(row.id, row.ownCount);
+  }
+  if (!counts.size) return undefined;
+  return {
+    counts: Object.fromEntries(counts),
+    updatedAt: text(response.metadata?.updatedDateTime || response.metadata?.fetchedDateTime),
+  };
+}
 
 export function normalizeInsightSources(raw, now = new Date().toISOString()) {
   if (
@@ -108,6 +126,7 @@ export function normalizeInsightSources(raw, now = new Date().toISOString()) {
     statsUpdatedAt: text(raw.stats.metadata?.updatedDateTime),
     totalProfiles: count(raw.stats.allUsers.totalProfiles),
     cohorts: { all: cohort(raw.stats.allUsers), black: cohort(raw.stats.blackBeltOnly) },
+    ownership: ownershipSnapshot(raw.ownership),
     demand: Object.fromEntries(
       Object.entries(raw.stats.allUsers.wishlistSavesById ?? {}).map(([id, value]) => [
         id,
@@ -133,6 +152,18 @@ export function normalizeInsightSources(raw, now = new Date().toISOString()) {
 export async function fetchInsightSources(signal) {
   const entries = await Promise.all(
     Object.entries(INSIGHT_SOURCES).map(async ([key, url]) => {
+      if (key === "ownership") {
+        try {
+          const timeout = AbortSignal.timeout(8000);
+          const response = await fetch(url, {
+            signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+          });
+          if (response.ok) return [key, await response.json()];
+        } catch (error) {
+          if (signal?.aborted) throw error;
+        }
+        return [key, undefined];
+      }
       const response = await fetch(url, {
         cache: "no-store",
         signal: signal

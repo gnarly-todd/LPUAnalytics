@@ -305,26 +305,23 @@ export default function WishlistOwnerTable({
   }, [owners]);
   const search = query.trim().toLocaleLowerCase();
   const unmatchedRows = useMemo(() => rows.filter((row) => !row.owners.length), [rows]);
-  const filteredRows = useMemo(
-    () =>
-      rows.filter(({ lock, owners: matched }) => {
-        if (!matched.length) return false;
-        return (
-          !search ||
-          [
-            lock.name,
-            lock.version,
-            lock.beltLevel ?? lock.belt,
-            ...matched.map((owner) => owner.name),
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLocaleLowerCase()
-            .includes(search)
-        );
-      }),
-    [rows, search],
-  );
+  // Index only when someone searches. Reusing the owner text avoids repeatedly
+  // joining hundreds of names on each keystroke and every cooldown tick.
+  const searching = search.length > 0;
+  const index = useMemo(() => {
+    if (!searching) return null;
+    return new Map(matches.map(({ lock, owners: matched }) => {
+      const entry = catalogById.get(lock.id);
+      return [lock.id, [
+        lock.name, lock.version, lock.beltLevel ?? lock.belt,
+        ...lock.mechanisms, ...(entry?.mechanisms ?? []), ...(entry?.features ?? []),
+        ...matched.map((owner) => owner.name),
+      ].filter(Boolean).join(" ").toLocaleLowerCase()] as const;
+    }));
+  }, [matches, catalogById, searching]);
+  const filteredRows = useMemo(() => rows.filter(({ lock, owners: matched }) =>
+    matched.length && (!index || index.get(lock.id)?.includes(search)),
+  ), [rows, index, search]);
   const visibleRows = filteredRows.slice(0, visibleCount);
   useEffect(() => {
     setVisibleCount(30);
@@ -393,7 +390,7 @@ export default function WishlistOwnerTable({
     (directory?.profiles.filter((profile) => profile.id !== activeProfile.id).length ?? 0) -
       members.length,
   );
-  const matchedLockCount = matches.filter((row) => row.owners.length > 0).length;
+  const matchedLockCount = matches.length - unmatchedRows.length;
   const hasFilters = !!search;
   const clearFilters = () => {
     setQuery("");
@@ -749,7 +746,11 @@ export default function WishlistOwnerTable({
                           <summary>View matching locks</summary>
                           <ul>
                             {matchingLocks.map((lock) => (
-                              <li key={lock.id}>{lock.name}</li>
+                              <li key={lock.id}>
+                                <a href={`https://lpubelts.com/locks/${encodeURIComponent(lock.id)}.html`} target="_blank" rel="noreferrer">
+                                  {lock.name}{lock.version ? ` · ${lock.version}` : ""}
+                                </a>
+                              </li>
                             ))}
                           </ul>
                         </details>
@@ -763,6 +764,9 @@ export default function WishlistOwnerTable({
                 <p>
                   Owner counts reflect loaded profiles only. Wishlist demand is the published number
                   of wishlists containing each lock.
+                  {insightData.ownership && <> The LPU owner count includes all reporting profiles, even outside this scan.
+                    {insightData.ownership.updatedAt && <> Updated <DataTimestamp value={insightData.ownership.updatedAt} />.</>}
+                  </>}
                 </p>
               </div>
               {owners.length > 0 && unmatchedRows.length > 0 && (
@@ -803,7 +807,7 @@ export default function WishlistOwnerTable({
                   <input
                     type="search"
                     value={query}
-                    placeholder="Lock, version, belt or owner"
+                    placeholder="Lock, owner, belt or feature"
                     onChange={(event) => {
                       setQuery(event.target.value);
                       setVisibleCount(30);
@@ -887,7 +891,7 @@ export default function WishlistOwnerTable({
                           </div>
                           {lock.version && <p className="wishlist-lock-version">{lock.version}</p>}
                           <WishlistRank lock={lock} />
-                          <WishlistLockDetails lock={lock} entry={catalogById.get(lock.id)} />
+                          <WishlistLockDetails lock={lock} entry={catalogById.get(lock.id)} published={insightData.ownership?.counts[lock.id]} />
                           <WishlistLockPhoto lock={lock} />
                           <dl className="wishlist-mobile-stats">
                             <div>
@@ -900,7 +904,7 @@ export default function WishlistOwnerTable({
                             </div>
                           </dl>
                           <p className="wishlist-owner-list-label">Owner profiles</p>
-                          <OwnerLinks matched={matched} emptyText={emptyOwnerText} />
+                          <OwnerLinks search={search} matched={matched} emptyText={emptyOwnerText} />
                         </article>
                       </li>
                     ))}
@@ -985,7 +989,7 @@ export default function WishlistOwnerTable({
                             </th>
                             <td>
                               <WishlistRank lock={lock} />
-                              <WishlistLockDetails lock={lock} entry={catalogById.get(lock.id)} />
+                              <WishlistLockDetails lock={lock} entry={catalogById.get(lock.id)} published={insightData.ownership?.counts[lock.id]} />
                               <WishlistLockPhoto lock={lock} />
                             </td>
                             <td className="wishlist-numeric">
@@ -1000,7 +1004,7 @@ export default function WishlistOwnerTable({
                               {(insightData.demand[lock.id] ?? 0).toLocaleString("en-US")}
                             </td>
                             <td>
-                              <OwnerLinks matched={matched} emptyText={emptyOwnerText} />
+                              <OwnerLinks search={search} matched={matched} emptyText={emptyOwnerText} />
                             </td>
                           </tr>
                         ))}
@@ -1074,11 +1078,12 @@ function WishlistRank({ lock }: { lock: LockRecord }) {
   );
 }
 
-function WishlistLockDetails({ lock, entry }: { lock: LockRecord; entry?: CatalogInsight }) {
+function WishlistLockDetails({ lock, entry, published }: { lock: LockRecord; entry?: CatalogInsight; published?: number }) {
   const mechanisms = lock.mechanisms.length ? lock.mechanisms : (entry?.mechanisms ?? []);
   const features = entry?.features ?? [];
   return (
     <dl className="wishlist-lock-details">
+      {published !== undefined && <div><dt>LPU owners</dt><dd>{published.toLocaleString("en-US")}</dd></div>}
       <div>
         <dt>Mechanisms</dt>
         <dd>{mechanisms.join(" · ") || "Not listed"}</dd>
@@ -1123,7 +1128,20 @@ function OwnerActionIcon({ kind }: { kind: "load" | "refresh" | "export" }) {
   );
 }
 
-function OwnerLinks({ matched, emptyText }: { matched: WishlistProfile[]; emptyText: string }) {
+function OwnerLinks({ matched, emptyText, search }: {
+  matched: WishlistProfile[]; emptyText: string; search: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const limit = 60;
+  // Keep the full data for Excel. A name search must reveal a match even if
+  // it would otherwise be buried below the first group.
+  const ordered = useMemo(() => {
+    if (!search || matched.length <= limit) return matched;
+    const hits: WishlistProfile[] = [], rest: WishlistProfile[] = [];
+    for (const owner of matched)
+      (owner.name.toLocaleLowerCase().includes(search) ? hits : rest).push(owner);
+    return hits.concat(rest);
+  }, [matched, search]);
   const links = (profiles: WishlistProfile[]) => (
     <ul className="wishlist-owner-links">
       {profiles.map((profile) => (
@@ -1141,5 +1159,13 @@ function OwnerLinks({ matched, emptyText }: { matched: WishlistProfile[]; emptyT
       ))}
     </ul>
   );
-  return matched.length ? links(matched) : <p className="wishlist-no-match">{emptyText}</p>;
+  if (!matched.length) return <p className="wishlist-no-match">{emptyText}</p>;
+  if (matched.length <= limit) return links(matched);
+  return <>
+    {links(expanded ? ordered : ordered.slice(0, limit))}
+    <button type="button" className="owner-toggle" aria-expanded={expanded}
+      onClick={() => setExpanded(!expanded)}>
+      {expanded ? "Show fewer owners" : `Show all ${matched.length} owners`}
+    </button>
+  </>;
 }

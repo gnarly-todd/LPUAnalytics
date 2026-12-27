@@ -18,26 +18,29 @@ export function useActivityTimestamps() {
   };
 }
 
+// Owner links reuse these formatters across rows, renders and scan updates.
+const dateOptions = {
+  timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric",
+} as const;
+const timeOptions = {
+  ...dateOptions, hour: "numeric", minute: "2-digit", timeZoneName: "short",
+} as const;
+const day = new Intl.DateTimeFormat("en-US", dateOptions);
+const minute = new Intl.DateTimeFormat("en-US", timeOptions);
+const second = new Intl.DateTimeFormat("en-US", { ...timeOptions, second: "2-digit" });
+
 export function formatActivityTime(value: string | number | null | undefined): string {
   if (value === null || value === undefined || value === "") return "Not yet fetched";
   if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
     const date = new Date(`${value}T12:00:00Z`);
     return Number.isFinite(date.getTime())
-      ? `${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric" }).format(date)} (time not supplied)`
+      ? `${day.format(date)} (time not supplied)`
       : value;
   }
   const date = new Date(typeof value === "string" ? value.replace(/\s*·\s*/g, " ") : value);
   if (!Number.isFinite(date.getTime())) return String(value);
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    second: typeof value === "number" || /\d{1,2}:\d{2}:\d{2}/.test(value) ? "2-digit" : undefined,
-    timeZoneName: "short",
-  }).format(date);
+  const precise = typeof value === "number" || /\d{1,2}:\d{2}:\d{2}/.test(value);
+  return (precise ? second : minute).format(date);
 }
 
 export function DataTimestamp({ value }: { value: string | number | null | undefined }) {

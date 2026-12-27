@@ -53,7 +53,7 @@ assert.equal(
   "Older snapshots without features remain usable",
 );
 (async () => {
-  const { normalizeInsightSources } = await import("../app/insight-sources.mjs");
+  const { normalizeInsightSources, ownershipSnapshot } = await import("../app/insight-sources.mjs");
   const stat = { listStats: { own: {}, picked: {}, wishlist: {} }, wishlistSavesById: {} };
   const data = normalizeInsightSources({
     catalog: [
@@ -71,6 +71,15 @@ assert.equal(
     reddit: {},
     safes: [],
   });
+  assert.equal(data.ownership, undefined);
+  assert.equal(ownershipSnapshot({ data: { locks: [] } }), undefined);
+  assert.deepEqual(ownershipSnapshot({
+    metadata: { updatedDateTime: "2026-12-01" },
+    data: { locks: [
+      { id: "known", ownCount: 12 }, { id: "zero", ownCount: 0 },
+      { id: "missing" }, { id: "incorrect", ownCount: -1 }, null,
+    ] },
+  }), { updatedAt: "2026-12-01", counts: { known: 12, zero: 0 } });
   assert.deepEqual(data.catalog[0].features, ["False gates"]);
   assert.deepEqual(data.catalog[0].flags, ["Picking Risk"]);
   assert.equal(data.catalog[0].scorecardCount, 0, "Zero and missing counts are distinct");

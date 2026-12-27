@@ -125,6 +125,10 @@ for (const screen of navigation.screens) {
     assert(html.includes("Find a challenge"));
     assert(html.includes("collection-summary-title"));
   }
+  if (screen.id === "explorer") {
+    assert(html.includes("Most documented picks") && html.includes("Most wishlisted"));
+    assert(html.includes("Lock photo") && !html.includes("Loading photo…"));
+  }
   if (screen.id === "compare") {
     assert(html.includes("Select two profiles"));
     assert(html.includes("Add another profile"));

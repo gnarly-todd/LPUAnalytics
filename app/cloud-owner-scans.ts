@@ -2,7 +2,7 @@ import {
   hydrateOwnerCache,
   isExcludedOwner,
   readOwnerCache,
-  writeOwnerCache,
+  writeOwnerBatch,
   type OwnerSnapshot,
   type OwnerScanProgress,
   type TopOwner,
@@ -275,6 +275,7 @@ export async function loadCloudOwnerSnapshots(
       (status.hasMore && status.nextCursor === cursor)
     )
       throw new Error("Background scan returned invalid progress.");
+    const batch: OwnerSnapshot[] = [];
     for (const snapshot of status.snapshots as OwnerSnapshot[]) {
       if (isExcludedOwner(snapshot.id)) continue;
       if (
@@ -286,8 +287,10 @@ export async function loadCloudOwnerSnapshots(
       )
         throw new Error("Background scan returned an invalid profile.");
       snapshots.set(snapshot.id, snapshot);
-      await writeOwnerCache(snapshot);
+      batch.push(snapshot);
     }
+    await writeOwnerBatch(batch);
+    signal.throwIfAborted();
     cursor = status.nextCursor;
     latestStatus = { ...status, receivedAt: Date.now() };
     publish(latestStatus);

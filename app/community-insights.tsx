@@ -50,7 +50,7 @@ export function InsightsProvider({ children }: { children: React.ReactNode }) {
         Date.parse(cached.fetchedAt) <= Date.now() &&
         Date.now() - Date.parse(cached.fetchedAt) < 24 * 60 * 60 * 1000
       )
-        setData(cached);
+        setData({ ...cached, ownership: cached.ownership ?? initial.ownership });
     } catch {
       /* The bundled snapshot remains usable. */
     }
@@ -64,6 +64,9 @@ export function InsightsProvider({ children }: { children: React.ReactNode }) {
       const next = await fetchInsightSources();
       if (!validInsightsData(next))
         throw new Error("The public insight datasets returned an unexpected format.");
+      // Cross-origin requests can fail independently of the daily server fetch.
+      // Keep the original ownership timestamp when reusing an earlier snapshot.
+      next.ownership ??= data.ownership;
       setData(next);
       try {
         window.localStorage.setItem(CACHE_KEY, JSON.stringify(next));
@@ -194,14 +197,14 @@ export function ExpandedInsights({
     () => new Map(data.catalog.map((entry) => [entry.id, entry])),
     [data],
   );
-  const owned = profile.locks.filter((lock) => lock.status === "Owned");
-  const ownedIds = new Set(owned.map((lock) => lock.id));
-  const trackedIds = new Set(profile.locks.map((lock) => lock.id));
-  const coverage = catalogCoverage(profile, data, coverageGroup).filter((row) =>
-    row.label.toLocaleLowerCase().includes(coverageFilter.toLocaleLowerCase()),
-  );
-  const challenges = challengeSuggestions(profile, data).slice(0, 6);
-  const votes = profile.locks
+  const trackedIds = useMemo(() => new Set(profile.locks.map((lock) => lock.id)), [profile]);
+  const ownedIds = useMemo(() => new Set(profile.locks.filter((lock) => lock.status === "Owned")
+    .map((lock) => lock.id)), [profile]);
+  const groups = useMemo(() => catalogCoverage(profile, data, coverageGroup), [profile, data, coverageGroup]);
+  const search = coverageFilter.trim().toLocaleLowerCase();
+  const coverage = groups.filter((row) => row.label.toLocaleLowerCase().includes(search));
+  const challenges = useMemo(() => challengeSuggestions(profile, data).slice(0, 6), [profile, data]);
+  const votes = useMemo(() => profile.locks
     .filter((lock) => voteScope === "All tracked" || lock.status === voteScope)
     .flatMap((lock) => {
       const entry = catalogById.get(lock.id);
@@ -214,8 +217,8 @@ export function ExpandedInsights({
         b.disagreement - a.disagreement ||
         b.total - a.total ||
         a.lock.name.localeCompare(b.lock.name),
-    );
-  const updateRows = data.catalog
+    ), [profile, voteScope, catalogById, data, minimumVotes]);
+  const updateRows = useMemo(() => data.catalog
     .filter(
       (entry) =>
         (updateScope === "Catalog" || trackedIds.has(entry.id)) &&
@@ -237,7 +240,7 @@ export function ExpandedInsights({
     .sort(
       (a, b) =>
         Date.parse(b.date!) - Date.parse(a.date!) || a.entry.name.localeCompare(b.entry.name),
-    );
+    ), [data, trackedIds, updateScope, updateKind]);
   const rankedCatalog = data.catalog.filter((entry) => entry.belt !== "Unranked");
   const rankedOwned = rankedCatalog.filter((entry) => ownedIds.has(entry.id)).length;
   const recorded = profile.collections?.recorded;
@@ -300,7 +303,7 @@ export function ExpandedInsights({
             key={id}
             onClick={() => {
               const target = document.getElementById(id);
-              target?.scrollIntoView({ behavior: "smooth", block: "start" });
+              target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
               target?.focus({ preventScroll: true });
             }}
           >

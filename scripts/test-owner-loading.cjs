@@ -567,6 +567,9 @@ async function componentChecks() {
     "Cached results identify their source without new requests",
   );
   const search = nodes(tree).find((node) => node.type === "input" && node.props.type === "search");
+  search.props.onChange({ target: { value: "false gates" } });
+  tree = render();
+  assert.equal((renderToStaticMarkup(tree).match(/class="wishlist-mobile-card"/g) ?? []).length, 1);
   search.props.onChange({ target: { value: "Lock 000" } });
   tree = render();
   html = renderToStaticMarkup(tree);

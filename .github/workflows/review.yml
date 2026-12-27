@@ -1,0 +1,27 @@
+name: Check both dashboard builds
+on:
+  push:
+    branches: ["review/**"]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/refresh-ownership.mjs
+      - run: npm run build:both
+      - run: npm run benchmark:wishlist
+      - run: npm run lint
+      - name: Verify mobile and desktop layouts in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/check" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/check/node_modules" node scripts/check-layout.cjs

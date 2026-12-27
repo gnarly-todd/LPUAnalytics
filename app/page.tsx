@@ -1,5 +1,6 @@
 "use client";
 
+import { WishlistLockPhoto } from "./wishlist-lock-photo";
 import WishlistOwnerTable from "./wishlist-owner-table";
 import ProfileNameInput from "./profile-name-input";
 import { CatalogDetails } from "./learning-planner";
@@ -27,6 +28,7 @@ import {
   useCommunityInsights,
 } from "./community-insights";
 import {
+  catalogCoverage,
   challengeSuggestions,
   formatInsightDate,
   profileCollections,
@@ -164,21 +166,6 @@ function isStoredProfile(value: unknown): value is Omit<SavedProfile, "isDefault
   );
 }
 
-const brandFamilies = [
-  "ASSA",
-  "ABUS",
-  "Master Lock",
-  "Ruko",
-  "Mul-T-Lock",
-  "Schlage",
-  "GOAL",
-  "Burg Wächter",
-  "Yale",
-  "Lockwood",
-  "Chubb",
-  "FAB",
-];
-
 function deriveProfile(profile: LoadedProfile) {
   const locks = profile.locks;
   const ownedLocks = locks.filter((lock) => lock.status === "Owned");
@@ -194,19 +181,13 @@ function deriveProfile(profile: LoadedProfile) {
   ) as Record<Belt, number>;
   const mechanismCounts = Object.entries(
     ownedLocks.reduce<Record<string, number>>((counts, lock) => {
-      lock.mechanisms.forEach((mechanism) => {
+      new Set(lock.mechanisms).forEach((mechanism) => {
         counts[mechanism] = (counts[mechanism] ?? 0) + 1;
       });
       return counts;
     }, {}),
   )
     .map(([label, value]) => ({ label, value }))
-    .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
-  const brandCounts = brandFamilies
-    .map((label) => ({
-      label,
-      value: ownedLocks.filter((lock) => lock.name.includes(label)).length,
-    }))
     .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
   const mechanisms = [...new Set(locks.flatMap((lock) => lock.mechanisms))].sort((a, b) =>
     a.localeCompare(b),
@@ -238,7 +219,6 @@ function deriveProfile(profile: LoadedProfile) {
     wishlistBluePlus,
     beltCounts,
     mechanismCounts,
-    brandCounts,
     mechanisms,
     ownedMedian,
     percentOfOwned,
@@ -649,7 +629,7 @@ function CollectionSnapshot() {
       <div className="snapshot-heading">
         <div>
           <p className="eyebrow">Owned collection</p>
-          <h2>Depth at a glance</h2>
+          <h2>Collection mix</h2>
         </div>
         <span>{ownedLocks.length} owned</span>
       </div>
@@ -914,8 +894,9 @@ function RankedBars({
         ))}
       </div>
       <p className="chart-note">
-        Counts use owned locks only. A lock with multiple mechanism labels can appear in more than
-        one row.
+        {data.length
+          ? "Owned locks with multiple catalog labels count in each matching row."
+          : "No matching catalog labels for this collection."}
       </p>
     </article>
   );
@@ -923,14 +904,20 @@ function RankedBars({
 
 function Heatmap() {
   const { mechanismCounts, ownedLocks } = useProfileAnalytics();
-  const rows = mechanismCounts.slice(0, 8).map((mechanism) => ({
-    mechanism: mechanism.label,
-    values: displayBelts.map(
-      (belt) =>
-        ownedLocks.filter((lock) => lock.belt === belt && lock.mechanisms.includes(mechanism.label))
-          .length,
-    ),
-  }));
+  // Bucket each lock once instead of filtering the collection for every cell.
+  const rows = useMemo(() => {
+    const buckets = new Map(mechanismCounts.slice(0, 8).map(({ label }) =>
+      [label, displayBelts.map(() => 0)] as const,
+    ));
+    for (const lock of ownedLocks) {
+      const column = displayBelts.indexOf(lock.belt);
+      for (const name of new Set(lock.mechanisms)) {
+        const values = buckets.get(name);
+        if (values && column >= 0) values[column]++;
+      }
+    }
+    return Array.from(buckets, ([mechanism, values]) => ({ mechanism, values }));
+  }, [mechanismCounts, ownedLocks]);
   const max = Math.max(1, ...rows.flatMap((row) => row.values));
 
   return (
@@ -1010,7 +997,7 @@ function Timeline() {
           <p className="eyebrow">Scorecard</p>
           <h3>Belt progression</h3>
         </div>
-        <BeltPill belt="Blue" />
+        <BeltPill belt={progression[progression.length - 1].belt} />
       </div>
       <div className="timeline">
         {progression.map((item, index) => (
@@ -1162,8 +1149,8 @@ function ComparisonPage({
   const sharedOwned = [...leftOwned].filter((id) => rightOwned.has(id)).length;
   const leftOnly = [...leftOwned].filter((id) => !rightOwned.has(id)).length;
   const rightOnly = [...rightOwned].filter((id) => !leftOwned.has(id)).length;
-  const wishlistOverlap = left.wishlistLocks.filter((lock) =>
-    right.wishlistLocks.some((candidate) => candidate.id === lock.id),
+  const wishlistOverlap = left.wishlistLocks.filter(
+    (lock) => rightById.get(lock.id)?.status === "Wishlist",
   ).length;
   const matchWishlistToOwned = (wishlist: LockRecord[], ownerLocksById: Map<string, LockRecord>) =>
     wishlist
@@ -1469,12 +1456,30 @@ function HomeContent() {
     wishlistBluePlus,
     beltCounts,
     mechanismCounts,
-    brandCounts,
     mechanisms,
     ownedMedian,
     percentOfOwned,
   } = analytics;
+  const brandCounts = useMemo(() =>
+    screen === "analysis"
+      ? catalogCoverage(profile, communityData, "make")
+          .filter(({ label, owned }) => owned > 0 && !/^(any|generic|unknown|various)$/i.test(label))
+          .slice(0, 8)
+          .map(({ label, owned }) => ({ label, value: owned }))
+      : [], [screen, profile, communityData]);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    if (profileStorage.getItem("theme") === "light") setTheme("light");
+  }, []);
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      profileStorage.setItem("theme", next);
+    } catch {
+      // Keep this tab usable when Safari blocks persistence.
+    }
+  };
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"All" | "Owned" | "Wishlist">("Owned");
   const [belt, setBelt] = useState<"All" | Belt>("All");
@@ -1593,7 +1598,7 @@ function HomeContent() {
       setActiveProfile(cached);
       setDisplayedSnapshotDate(cached.refreshedAt);
       setLoadNotice(
-        "Showing your saved profile snapshot. Use Refresh profile to request the latest data.",
+        `Saved profile · ${cached.refreshedAt}`,
       );
       return;
     }
@@ -1694,7 +1699,7 @@ function HomeContent() {
 
     const frame = window.requestAnimationFrame(() => {
       challengeRef.current?.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "center",
       });
       challengeRef.current?.focus({ preventScroll: true });
@@ -1703,7 +1708,14 @@ function HomeContent() {
     return () => window.cancelAnimationFrame(frame);
   }, [challengeRequest, surprise]);
 
+  const sortLabels: Record<string, string> = {
+    "belt-desc": "Belt: high to low", "belt-asc": "Belt: low to high",
+    name: "Name: A–Z", "name-desc": "Name: Z–A",
+    picks: "Most documented picks", demand: "Most wishlisted",
+    ...(communityData.ownership ? { uncommon: "Fewest LPU owners" } : {}),
+  };
   const filteredLocks = useMemo(() => {
+    if (screen !== "explorer") return [];
     const normalized = query.trim().toLowerCase();
     const filtered = locks.filter((lock) => {
       const matchesQuery =
@@ -1723,7 +1735,18 @@ function HomeContent() {
         (lock.status === "Owned" && (pickedFilter === "Picked" ? lock.picked : !lock.picked));
       return matchesQuery && matchesBelt && matchesMechanism && matchesStatus && matchesPicked;
     });
-    return [...filtered].sort((a, b) => {
+    return filtered.sort((a, b) => {
+      if (sort === "picks")
+        return (catalogById.get(b.id)?.documentedPicks ?? 0) -
+          (catalogById.get(a.id)?.documentedPicks ?? 0) || a.name.localeCompare(b.name);
+      if (sort === "demand")
+        return (communityData.demand[b.id] ?? 0) - (communityData.demand[a.id] ?? 0) ||
+          a.name.localeCompare(b.name);
+      if (sort === "uncommon") {
+        const counts = communityData.ownership?.counts;
+        return (counts?.[a.id] ?? Infinity) - (counts?.[b.id] ?? Infinity) ||
+          a.name.localeCompare(b.name);
+      }
       if (sort === "belt-desc") {
         return (
           beltScore[b.belt] - beltScore[a.belt] ||
@@ -1741,29 +1764,30 @@ function HomeContent() {
       if (sort === "name-desc") return b.name.localeCompare(a.name);
       return a.name.localeCompare(b.name);
     });
-  }, [locks, query, status, belt, mechanism, sort, pickedFilter, catalogById]);
+  }, [screen, locks, query, status, belt, mechanism, sort, pickedFilter, catalogById, communityData]);
 
-  const jumpToExplorer = () => navigate("explorer");
-  const selectBelt = (selected: Belt) => {
-    setStatus("Owned");
+  const resetFilters = () => {
+    setQuery("");
     setPickedFilter("All");
-    setBelt(selected);
+    setBelt("All");
+    setMechanism("All");
     setVisible(24);
-    requestAnimationFrame(jumpToExplorer);
   };
-  const selectMechanism = (selected: string) => {
+  const filtersActive = query || belt !== "All" || mechanism !== "All" || pickedFilter !== "All";
+  const showOwned = (rank: Belt | "All" = "All", design = "All") => {
+    resetFilters();
     setStatus("Owned");
-    setPickedFilter("All");
-    setMechanism(selected);
-    setVisible(24);
-    requestAnimationFrame(jumpToExplorer);
+    setBelt(rank);
+    setMechanism(design);
+    navigate("explorer");
   };
+  const candidates = useMemo(() => screen === "home"
+    ? challengeSuggestions(profile, communityData).slice(0, 6).map((item) => item.lock)
+    : [], [profile, communityData, screen]);
   const chooseSurprise = () => {
-    const candidates = challengeSuggestions(profile, communityData)
-      .slice(0, 6)
-      .map((item) => item.lock);
-    if (!candidates.length) return;
-    setSurprise(candidates[Math.floor(Math.random() * candidates.length)]);
+    const choices = candidates.length > 1 ? candidates.filter((lock) => lock.id !== surprise?.id) : candidates;
+    if (!choices.length) return;
+    setSurprise(choices[Math.floor(Math.random() * choices.length)]);
     setChallengeRequest((request) => request + 1);
   };
   const exportCsv = () => {
@@ -1781,16 +1805,21 @@ function HomeContent() {
     const csv = rows
       .map((row) => row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(","))
       .join("\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = `${profile.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-locks-filtered.csv`;
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const copySummary = async () => {
-    const summary = `${profile.name}'s LPU profile tracks ${locks.length} locks: ${ownedLocks.length} owned and ${wishlistLocks.length} wishlist. Of the owned locks, ${ownedBluePlus} are ranked Blue Belt or above (${percentOfOwned(ownedBluePlus)}%), ${ownedRedAndBlack} are ranked Red or Black Belt, and ${ownedMultiMechanism} have multiple locking-mechanism labels. The median owned lock rank is ${ownedMedian} Belt.`;
-    await navigator.clipboard.writeText(summary);
+    const summary = `${profile.name}'s LPU profile tracks ${locks.length} locks: ${ownedLocks.length} owned and ${wishlistLocks.length} wishlist. Of the owned locks, ${ownedBluePlus} are ranked Blue Belt or above (${percentOfOwned(ownedBluePlus)}%), ${ownedRedAndBlack} are ranked Red or Black Belt, and ${ownedMultiMechanism} have multiple locking-mechanism labels. The median owned lock rank is ${ownedMedian}.`;
+    try {
+      await navigator.clipboard.writeText(summary);
+    } catch {
+      window.prompt("Copy your collection summary:", summary);
+      return;
+    }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   };
@@ -1803,6 +1832,7 @@ function HomeContent() {
     try {
       const loaded = await fetchLpuProfile(profile.url);
       setActiveProfile(loaded);
+      setSurprise(null);
       setDisplayedSnapshotDate(loaded.refreshedAt);
       setLoadNotice("");
       setRefreshState("idle");
@@ -2014,7 +2044,7 @@ function HomeContent() {
         error={comparisonError}
         theme={theme}
         onExit={exitComparison}
-        onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
+        onToggleTheme={toggleTheme}
       />
     );
   }
@@ -2164,7 +2194,7 @@ function HomeContent() {
             </div>
             <button
               className="icon-button"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             >
               <Icon name={theme === "dark" ? "sun" : "moon"} />
@@ -2195,10 +2225,13 @@ function HomeContent() {
         </div>
 
         {!addProfileOpen && (
-          <div className="profile-activity-summary">
-            <ActivityStatus label="Profile load" timing={profileActivity.timing} />
-            <ActivityStatus label="Profile refresh" timing={refreshActivity.timing} />
-          </div>
+          (profileActivity.timing.startedAt !== null || refreshActivity.timing.startedAt !== null) && (
+            <details className="profile-activity-summary">
+              <summary>Activity times</summary>
+              <ActivityStatus label="Profile load" timing={profileActivity.timing} />
+              <ActivityStatus label="Profile refresh" timing={refreshActivity.timing} />
+            </details>
+          )
         )}
         {addProfileOpen && (
           <div
@@ -2309,7 +2342,12 @@ function HomeContent() {
               wishlist={wishlistLocks.length}
               picked={analytics.ownedPicked}
               mechanisms={mechanismCounts.length}
-              refreshedAt={displayedSnapshotDate}
+              onExplore={(list, picked) => {
+                resetFilters();
+                setStatus(list);
+                if (picked) setPickedFilter("Picked");
+                navigate("explorer");
+              }}
               loading={profileLoading}
               onNavigate={navigate}
             />
@@ -2371,22 +2409,20 @@ function HomeContent() {
                 aria-labelledby="collection-summary-title"
               >
                 <div className="hero-copy">
-                  <p className="eyebrow">Collection summary</p>
-                  <h2 id="collection-summary-title">Your collection at a glance</h2>
+                  <p className="eyebrow">Practice</p>
+                  <h2 id="collection-summary-title">What to pick next</h2>
                   <p className="hero-lede">
-                    Explore your collection’s belt ranks and mechanisms, or draw an owned lock for
-                    your next picking challenge.
+                    {candidates.length
+                      ? "Draw an unpicked lock from your collection, based on the ranks and mechanisms you’ve already picked."
+                      : "No ranked, unpicked locks in this collection. Explore your other practice options."}
                   </p>
                   <div className="hero-actions">
-                    <button className="primary-button" onClick={jumpToExplorer}>
-                      Explore owned locks <Icon name="arrow" />
-                    </button>
-                    <button
-                      className="secondary-button"
-                      onClick={chooseSurprise}
-                      aria-controls="challenge-result"
-                    >
+                    <button className="primary-button" disabled={!candidates.length} onClick={chooseSurprise}
+                      aria-controls={surprise ? "challenge-result" : undefined}>
                       <Icon name="shuffle" /> Find a challenge
+                    </button>
+                    <button className="secondary-button" onClick={() => navigate("lpu-insights")}>
+                      Practice plan <Icon name="arrow" />
                     </button>
                   </div>
                   <div className="hero-meta">
@@ -2395,10 +2431,8 @@ function HomeContent() {
                       <BeltPill belt={ownedMedian} />
                     </div>
                     <div>
-                      <span>Wishlist</span>
-                      <strong>
-                        {wishlistLocks.length} <small>tracked separately</small>
-                      </strong>
+                      <span>Ranked, unpicked</span>
+                      <strong>{ownedLocks.filter((lock) => !lock.picked && lock.belt !== "Unranked").length}</strong>
                     </div>
                   </div>
                 </div>
@@ -2418,11 +2452,11 @@ function HomeContent() {
                   </div>
                   <div>
                     <p className="eyebrow">Owned challenge draw</p>
-                    <h3>{surprise.name}</h3>
+                    <h3><a href={`https://lpubelts.com/locks/${encodeURIComponent(surprise.id)}.html`} target="_blank" rel="noreferrer">{surprise.name} ↗</a></h3>
                     <p>{surprise.version || surprise.mechanisms.join(" + ")}</p>
                   </div>
                   <BeltPill belt={surprise.belt} label={surprise.beltLevel} />
-                  <button onClick={chooseSurprise}>
+                  <button disabled={candidates.length < 2} onClick={chooseSurprise}>
                     <Icon name="shuffle" /> Draw again
                   </button>
                   <button
@@ -2437,9 +2471,9 @@ function HomeContent() {
 
               <section className="section overview-section" id="overview">
                 <SectionHeading
-                  eyebrow="At a glance"
-                  title="The owned collection, quantified"
-                  copy={`Core belt-rank and locking-mechanism counts use the ${ownedLocks.length} locks ${profile.name} owns. Wishlist locks remain visible as a separate planning list.`}
+                  eyebrow="Owned locks"
+                  title="Collection breakdown"
+                  copy={`Based on ${profile.name}’s ${ownedLocks.length} owned locks. Wishlist entries are counted separately.`}
                 />
                 <div className="metric-grid">
                   <MetricCard
@@ -2475,16 +2509,15 @@ function HomeContent() {
                   <div>
                     <span className="insight-number">01</span>
                     <p>
-                      <strong>Blue Belt median.</strong> {ownedBluePlus} owned locks are ranked Blue
-                      Belt or above, and the median owned rank is {ownedMedian} Belt.
+                      <strong>Median rank: {ownedMedian}.</strong>{" "}
+                      {ownedRanked ? `Based on ${ownedRanked} ranked locks.` : "No ranked locks owned."}
                     </p>
                   </div>
                   <div>
                     <span className="insight-number">02</span>
                     <p>
-                      <strong>Broad range of locking mechanisms.</strong> {mechanismCounts.length}{" "}
-                      labels cover Pin-tumbler, Disc detainer, Dimple, Slider, Sidepins, Lever, and
-                      more.
+                      <strong>Most common mechanisms.</strong>{" "}
+                      {mechanismCounts.slice(0, 3).map(({ label, value }) => `${label} (${value})`).join(" · ") || "None listed."}
                     </p>
                   </div>
                   <button onClick={copySummary}>
@@ -2504,18 +2537,18 @@ function HomeContent() {
                   copy="Belt, locking-mechanism, manufacturer, and matrix charts exclude wishlist locks. The collection-status chart remains a profile-level comparison."
                 />
                 <div className="dashboard-grid">
-                  <BeltChart onSelect={selectBelt} />
+                  <BeltChart onSelect={(rank) => showOwned(rank)} />
                   <BenchmarkChart />
                   <RankedBars
                     eyebrow="Lock designs"
                     title="Locking mechanisms"
                     data={mechanismCounts.slice(0, 8)}
-                    onSelect={selectMechanism}
+                    onSelect={(design) => showOwned("All", design)}
                   />
                   <RankedBars
                     eyebrow="Manufacturers"
                     title="Most common manufacturers"
-                    data={brandCounts.slice(0, 8)}
+                    data={brandCounts}
                   />
                   <Heatmap />
                   {profile.id === DEFAULT_PROFILE_ID ? (
@@ -2540,7 +2573,7 @@ function HomeContent() {
                 <SectionHeading
                   eyebrow="Collection insights"
                   title="What the owned data says"
-                  copy="The owned collection is concentrated at Blue Belt and above, while the separate wishlist includes even more higher-ranked locks."
+                  copy={`Rank and mechanism counts for ${profile.name}’s ${ownedLocks.length} owned locks and ${wishlistLocks.length} wishlist entries.`}
                 />
                 <div className="findings-grid">
                   <InsightCard
@@ -2551,8 +2584,10 @@ function HomeContent() {
                   />
                   <InsightCard
                     index="02"
-                    title="Pin-tumbler foundation"
-                    copy={`${mechanismCounts[0]?.label ?? "No locking mechanism"} is the most common locking-mechanism label in the owned collection.`}
+                    title="Most common mechanism"
+                    copy={mechanismCounts.length
+                      ? `${mechanismCounts[0].label} appears on ${percentOfOwned(mechanismCounts[0].value)}% of owned locks.`
+                      : "No mechanisms listed for the owned collection."}
                     stat={`${mechanismCounts[0]?.value ?? 0} locks`}
                   />
                   <InsightCard
@@ -2577,7 +2612,7 @@ function HomeContent() {
                 <div className="community-metrics">
                   <article className="community-metric">
                     <span>Ranked catalog coverage</span>
-                    <strong>{((ownedRanked / lpuCatalog.ranked) * 100).toFixed(1)}%</strong>
+                    <strong>{((ownedRanked / Math.max(1, lpuCatalog.ranked)) * 100).toFixed(1)}%</strong>
                     <p>
                       {ownedRanked} owned ranked entries out of {lpuCatalog.ranked} ranked LPU locks
                     </p>
@@ -2654,7 +2689,7 @@ function HomeContent() {
                     title="Browse owned and wishlist locks"
                     copy="Choose owned, wishlist, or all locks, then filter by belt rank, locking mechanism, or keyword."
                   />
-                  <button className="export-button" onClick={exportCsv}>
+                  <button className="export-button" disabled={!filteredLocks.length} onClick={exportCsv}>
                     <Icon name="download" /> Export filtered CSV
                   </button>
                 </div>
@@ -2714,6 +2749,7 @@ function HomeContent() {
                   <label className="search-field">
                     <Icon name="search" />
                     <input
+                      type="search"
                       aria-label="Search locks"
                       value={query}
                       onChange={(event) => {
@@ -2722,11 +2758,12 @@ function HomeContent() {
                       }}
                       placeholder="Search model, mechanism, or feature…"
                     />
-                    <span>{filteredLocks.length} results</span>
+                    <span>{filteredLocks.length} {filteredLocks.length === 1 ? "result" : "results"}</span>
                   </label>
                   <label>
-                    <span>Picking status</span>
+                    <span>{status === "Wishlist" ? "Picking status · owned only" : "Picking status"}</span>
                     <select
+                      disabled={status === "Wishlist"}
                       value={pickedFilter}
                       onChange={(event) => {
                         setPickedFilter(event.target.value);
@@ -2772,10 +2809,9 @@ function HomeContent() {
                   <label>
                     <span>Sort</span>
                     <select value={sort} onChange={(event) => setSort(event.target.value)}>
-                      <option value="belt-desc">Belt: high to low</option>
-                      <option value="belt-asc">Belt: low to high</option>
-                      <option value="name">Name: A–Z</option>
-                      <option value="name-desc">Name: Z–A</option>
+                      {Object.entries(sortLabels).map(([key, label]) => (
+                        <option value={key} key={key}>{label}</option>
+                      ))}
                     </select>
                   </label>
                 </div>
@@ -2784,15 +2820,11 @@ function HomeContent() {
                   <div className="collection-summary">
                     <div>
                       <span>{status === "All" ? "Current view" : `${status} collection`}</span>
-                      <strong>{filteredLocks.length} matching locks</strong>
+                      <strong role="status">{filteredLocks.length} matching {filteredLocks.length === 1 ? "lock" : "locks"}</strong>
                     </div>
-                    <p>
-                      Cards are ordered by{" "}
-                      {sort === "name" || sort === "name-desc"
-                        ? `name, ${sort === "name-desc" ? "Z–A" : "A–Z"}`
-                        : `belt, ${sort === "belt-desc" ? "highest first" : "lowest first"}`}
-                      .
-                    </p>
+                    <p>{sortLabels[sort]}{sort === "uncommon" && communityData.ownership &&
+                      <> · Missing counts last{communityData.ownership.updatedAt && <> · {formatInsightDate(communityData.ownership.updatedAt)}</>}</>}</p>
+                    {filtersActive && <button className="clear-explorer" onClick={resetFilters}>Clear filters</button>}
                   </div>
                   <div className="lock-grid">
                     {filteredLocks.slice(0, visible).map((lock, index) => (
@@ -2825,7 +2857,11 @@ function HomeContent() {
                         </div>
                         <div className="mechanism-tags">
                           {lock.mechanisms.map((item) => (
-                            <button key={item} onClick={() => selectMechanism(item)}>
+                            <button key={item} aria-pressed={mechanism === item}
+                              onClick={() => {
+                                setMechanism(mechanism === item ? "All" : item);
+                                setVisible(24);
+                              }}>
                               {item}
                             </button>
                           ))}
@@ -2845,7 +2881,16 @@ function HomeContent() {
                             LPU Belts <Icon name="external" size={12} />
                           </a>
                         </div>
-                        <CatalogDetails entry={catalogById.get(lock.id)} />
+                        <div className="lock-card-resources">
+                          <p className="lock-community">
+                            {catalogById.get(lock.id)?.documentedPicks ?? "—"} documented picks
+                            {" · "}{communityData.demand[lock.id] ?? 0} wishlists
+                            {communityData.ownership?.counts[lock.id] != null &&
+                              ` · ${communityData.ownership.counts[lock.id]} LPU owners`}
+                          </p>
+                          <CatalogDetails entry={catalogById.get(lock.id)} />
+                          <WishlistLockPhoto lock={lock} />
+                        </div>
                         <div className="lock-card-footer">
                           <span>Belt rank</span>
                           <BeltPill belt={lock.belt} label={lock.beltLevel} compact />
@@ -2855,25 +2900,15 @@ function HomeContent() {
                     {filteredLocks.length === 0 && (
                       <div className="empty-state">
                         <Icon name="search" size={28} />
-                        <h3>No locks match those filters</h3>
-                        <p>Try a broader keyword or reset one of the collection views.</p>
-                        <button
-                          onClick={() => {
-                            setQuery("");
-                            setStatus("Owned");
-                            setPickedFilter("All");
-                            setBelt("All");
-                            setMechanism("All");
-                          }}
-                        >
-                          Reset filters
-                        </button>
+                        <h3>{filtersActive ? "No locks match those filters" : "No locks in this list yet"}</h3>
+                        <p>{filtersActive ? "Try a broader keyword or clear the filters." : "Choose another list or refresh your profile."}</p>
+                        {filtersActive && <button onClick={resetFilters}>Reset filters</button>}
                       </div>
                     )}
                   </div>
                   {visible < filteredLocks.length && (
                     <button className="load-more" onClick={() => setVisible((count) => count + 24)}>
-                      Show 24 more <span>{filteredLocks.length - visible} remaining</span>
+                      Show {Math.min(24, filteredLocks.length - visible)} more <span>{filteredLocks.length - visible} remaining</span>
                     </button>
                   )}
                 </div>

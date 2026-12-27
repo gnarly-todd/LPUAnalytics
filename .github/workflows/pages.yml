@@ -37,6 +37,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
+      - name: Update optional aggregate ownership data
+        run: node scripts/refresh-ownership.mjs
       - name: Check types and regression tests
         run: npm run typecheck && npm test
       - name: Build static site

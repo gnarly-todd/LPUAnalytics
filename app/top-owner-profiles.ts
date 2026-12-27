@@ -249,13 +249,14 @@ export async function hydrateOwnerCache(profiles: TopOwner[]): Promise<void> {
   });
 }
 
-async function persistOwnerSnapshot(snapshot: OwnerSnapshot): Promise<void> {
+async function persistOwnerSnapshots(snapshots: readonly OwnerSnapshot[]): Promise<void> {
   const database = await openOwnerDatabase();
   if (!database) return;
   await new Promise<void>((resolve) => {
     try {
       const transaction = database.transaction("snapshots", "readwrite");
-      transaction.objectStore("snapshots").put(snapshot);
+      const store = transaction.objectStore("snapshots");
+      for (const snapshot of snapshots) store.put(snapshot);
       transaction.oncomplete = () => resolve();
       transaction.onerror = transaction.onabort = () => resolve();
     } catch {
@@ -296,15 +297,25 @@ export function readOwnerCache(id: string): OwnerSnapshot | null {
 }
 
 export function writeOwnerCache(snapshot: OwnerSnapshot): Promise<void> {
-  ownerMemory.set(snapshot.id, snapshot);
-  for (const storage of ["localStorage", "sessionStorage"] as const) {
-    try {
-      window[storage].setItem(`lpu-top-owner-v1-${snapshot.id}`, JSON.stringify(snapshot));
-    } catch {
-      /* A failed cache write must not discard loaded results. */
+  return writeOwnerBatch([snapshot]);
+}
+
+// A restored server scan can return a page of snapshots at once. Commit them
+// together instead of waiting for a separate IndexedDB transaction per owner.
+export function writeOwnerBatch(snapshots: readonly OwnerSnapshot[]): Promise<void> {
+  if (!snapshots.length) return Promise.resolve();
+  for (const snapshot of snapshots) {
+    ownerMemory.set(snapshot.id, snapshot);
+    const body = JSON.stringify(snapshot);
+    for (const storage of ["localStorage", "sessionStorage"] as const) {
+      try {
+        window[storage].setItem(`lpu-top-owner-v1-${snapshot.id}`, body);
+      } catch {
+        /* Memory and IndexedDB remain available if Web Storage is full. */
+      }
     }
   }
-  return persistOwnerSnapshot(snapshot);
+  return persistOwnerSnapshots(snapshots);
 }
 
 export async function fetchOwnerSnapshot(id: string, signal?: AbortSignal): Promise<OwnerSnapshot> {

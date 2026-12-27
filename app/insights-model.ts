@@ -1,16 +1,15 @@
 import type { LockRecord } from "./data";
 
+const insightDate = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York",
+});
+
 export function formatInsightDate(value?: string) {
   if (!value || !Number.isFinite(Date.parse(value))) return "Not supplied";
   // Preserve calendar-only dates and use the same timezone during server and
   // browser rendering so midnight UTC does not cause a hydration mismatch.
   const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00Z` : value);
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "America/New_York",
-  }).format(date);
+  return insightDate.format(date);
 }
 
 export const INSIGHT_BELTS = [
@@ -68,6 +67,7 @@ export type InsightsData = {
   statsUpdatedAt: string;
   totalProfiles: number;
   cohorts: { all: Record<string, CohortStat>; black: Record<string, CohortStat> };
+  ownership?: { counts: Record<string, number>; updatedAt: string };
   demand: Record<string, number>;
   catalog: CatalogInsight[];
   votes: Record<string, Record<string, number>>;
@@ -272,6 +272,8 @@ export function validInsightsData(value: unknown): value is InsightsData {
     cohort(data.cohorts.all) &&
     cohort(data.cohorts.black) &&
     counts(data.demand) &&
+    (data.ownership === undefined ||
+      (typeof data.ownership?.updatedAt === "string" && counts(data.ownership.counts))) &&
     !!data.votes &&
     typeof data.votes === "object" &&
     Object.values(data.votes).every(counts) &&

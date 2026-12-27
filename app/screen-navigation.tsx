@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DataTimestamp } from "./activity-status";
 
 export const screens = [
   {
@@ -33,7 +32,7 @@ export const screens = [
     id: "wishlist-owners",
     label: "Wishlist owners",
     description:
-      "Find wishlist owners in ranked profiles, with custom load counts and automatic cooldown resumes.",
+      "See who owns your wishlist locks. Scans continue in the background and resume after cooldowns.",
   },
   {
     id: "compare",
@@ -287,7 +286,7 @@ export function ScreenHeading({
             width={artwork.width}
             height={artwork.height}
             alt={artwork.alt}
-            loading="lazy"
+            fetchPriority="high"
             decoding="async"
           />
           {artwork.credit && (
@@ -319,18 +318,18 @@ export function HomeSummary({
   wishlist,
   picked,
   mechanisms,
-  refreshedAt,
   loading,
   onNavigate,
+  onExplore,
 }: {
   name: string;
   owned: number;
   wishlist: number;
   picked: number | null;
   mechanisms: number;
-  refreshedAt: string;
   loading: boolean;
   onNavigate: NavigateScreen;
+  onExplore: (list: "Owned" | "Wishlist", picked: boolean) => void;
 }) {
   return (
     <section className="home-summary" aria-labelledby="screen-title">
@@ -340,10 +339,7 @@ export function HomeSummary({
           <h1 id="screen-title" tabIndex={-1}>
             {name}’s lock collection
           </h1>
-          <p>
-            An overview of your LPU collection. Explore locks, track your picking, and plan what
-            comes next.
-          </p>
+          <p>Track your picks, explore your wishlist and find your next challenge.</p>
         </div>
         <figure className="home-lock-photo">
           <img
@@ -351,6 +347,7 @@ export function HomeSummary({
             width="960"
             height="720"
             alt="A collection of vintage padlocks"
+            fetchPriority="high"
             decoding="async"
           />
           <figcaption>
@@ -382,32 +379,40 @@ export function HomeSummary({
           { label: "Owned mechanisms", value: mechanisms },
         ].map((item) => (
           <div key={item.label}>
-            <dt>{item.label}</dt>
-            <dd>
-              {loading
-                ? "…"
-                : item.value === null
-                  ? "Not supplied"
-                  : item.value.toLocaleString("en-US")}
-            </dd>
+            <dt>
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => {
+                  if (item.label === "Owned mechanisms") onNavigate("analysis");
+                  else onExplore(item.label === "Wishlist locks" ? "Wishlist" : "Owned", item.label === "Picked locks");
+                }}
+              >
+                {item.label} <span aria-hidden="true">↗</span>
+              </button>
+            </dt>
+            <dd>{loading ? "…" : item.value === null ? "Not supplied" : item.value.toLocaleString("en-US")}</dd>
           </div>
         ))}
       </dl>
-      <p className="home-snapshot-date">
-        Profile data fetched <DataTimestamp value={refreshedAt} />
-      </p>
+      {!loading && picked !== null && owned > 0 && (
+        <div className="home-progress">
+          <div>
+            <strong>Picking progress</strong>
+            <span>{picked} of {owned} owned · {Math.round(100 * picked / owned)}%</span>
+          </div>
+          <progress aria-label="Owned locks picked" max={owned} value={picked} />
+        </div>
+      )}
       <div className="home-summary-actions">
-        <button className="primary-button" onClick={() => onNavigate("explorer")}>
+        <button className="primary-button" onClick={() => onExplore("Owned", false)}>
           Explore locks
         </button>
         <button className="secondary-button" onClick={() => onNavigate("wishlist-owners")}>
           Wishlist owners
         </button>
       </div>
-      <p className="home-menu-hint">
-        Open <strong>Menu</strong> for analysis, community comparisons, coverage, and practice
-        ideas. Use <strong>Profile</strong> to add, edit, refresh, or compare profiles.
-      </p>
+
     </section>
   );
 }
