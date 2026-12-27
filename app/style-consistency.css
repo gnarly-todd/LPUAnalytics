@@ -621,3 +621,17 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.site-shell .explorer-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.site-shell .explorer-heading h2 { margin: 0; font-size: 22px; font-weight: 650; }
+.site-shell .explorer-heading .export-button { margin: 0; }
+.site-shell .compare-profile-options { margin-block: 18px; }
+.site-shell .compare-profile-screen > p { margin-block: 12px; }
+.site-shell .timeline-summary { display: flex; flex-wrap: wrap; gap: 8px 20px; }

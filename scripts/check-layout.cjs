@@ -20,6 +20,7 @@ async function run() {
     await page.goto(root + "/LPUAnalytics/");
     await page.locator(".home-summary-counts").waitFor();
     const previews = [];
+    const issues = [];
     for (const width of [320,390,768,1440]) {
       await page.setViewportSize({width,height:850});
       for (const screen of ["home","analysis","community","lpu-insights","explorer","wishlist-owners","compare"]) {
@@ -36,6 +37,7 @@ async function run() {
           return {issues, art:art && [art.clientWidth, art.naturalWidth], height: document.body.scrollHeight};
         });
         console.log("Layout",width,screen,JSON.stringify(result));
+        if (result.issues.length) issues.push({ width, screen, issues:result.issues });
         if (process.env.LAYOUT_PREVIEW && [390,1440].includes(width)) {
           await page.waitForTimeout(250);
           previews.push(await page.screenshot({type:"jpeg",quality:75}));
@@ -67,6 +69,21 @@ async function run() {
     assert.match(await page.locator(".collection-tabs .active").innerText(),/Wishlist/);
     await page.getByRole("button", {name:"Clear filters"}).click();
     assert.equal(await page.locator(".filter-bar select").nth(2).inputValue(),"All");
+    await page.evaluate(() => {
+      const id = "fixture-empty-profile-00001";
+      const entry = { id, name: "VeryLongDisplayName".repeat(5), url: "https://lpubelts.com/#/profile/" + id };
+      localStorage.setItem("todd-lock-analytics-profiles-v1", JSON.stringify([entry]));
+      localStorage.setItem("todd-lock-analytics-active-profile-v1", id);
+      localStorage.setItem("lpu-profile-" + id, JSON.stringify({ ...entry, locks: [], refreshedAt: "2026-12-01" }));
+      location.hash = "#/home";
+    });
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.reload();
+    await page.locator("h1").filter({hasText:"VeryLongDisplayName"}).waitFor();
+    assert(await page.getByRole("button", {name:"Find a challenge"}).isDisabled());
+    assert(await page.locator("h1").evaluate(node => node.scrollWidth <= node.clientWidth + 1));
+    assert.equal(await page.locator(".home-progress").count(),0);
+    assert.deepEqual(issues, []);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

@@ -404,6 +404,11 @@ function readCachedProfile(profileId: string) {
     )
   )
     return null;
+  // The daily Pages build may be newer than a previous manual refresh.
+  // Prefer it only for the built-in profile and only with comparable dates.
+  if (profileId === DEFAULT_PROFILE_ID &&
+    Date.parse(profileSnapshotDate.replace(" · ", " ")) > Date.parse(cached.refreshedAt.replace(" · ", " ")))
+    return defaultProfile;
   return cached;
 }
 
@@ -920,6 +925,7 @@ function Heatmap() {
   }, [mechanismCounts, ownedLocks]);
   const max = Math.max(1, ...rows.flatMap((row) => row.values));
 
+
   return (
     <article className="panel heatmap-panel">
       <div className="panel-title">
@@ -1026,11 +1032,14 @@ function Timeline() {
         ))}
       </div>
       <div className="timeline-summary">
-        <strong>259 days</strong>
-        <span>Yellow → Blue</span>
-        <i />
-        <strong>1 day</strong>
-        <span>Green → Blue</span>
+        {[0, progression.length - 2].map((index) => {
+          const first = progression[index];
+          const last = progression[progression.length - 1];
+          const days = dayDiff(first.date, last.date);
+          return <span key={first.belt}>
+            <strong>{days} {days === 1 ? "day" : "days"}</strong>{" "}{first.belt} → {last.belt}
+          </span>;
+        })
       </div>
     </article>
   );
@@ -1611,6 +1620,12 @@ function HomeContent() {
       selected.id === DEFAULT_PROFILE_ID ? profileSnapshotDate : "Not loaded",
     );
 
+    // A usable daily snapshot needs no live request on first paint. This also
+    // keeps the shared LPU budget available for explicit refreshes and scans.
+    const snapshotTime = Date.parse(profileSnapshotDate.replace(" · ", " "));
+    const age = Date.now() - snapshotTime;
+    if (selected.id === DEFAULT_PROFILE_ID && age >= 0 && age < 24 * 60 * 60 * 1000) return;
+
     setProfileBusy(true);
     void fetchLpuProfile(selected.url)
       .then((loaded) => {
@@ -1622,9 +1637,11 @@ function HomeContent() {
           error instanceof Error ? error.message : "This profile could not be loaded.",
         );
         setLoadNotice(
-          error instanceof Error
-            ? error.message
-            : "This profile could not be loaded. Try Refresh profile again.",
+          selected.id === DEFAULT_PROFILE_ID
+            ? `Showing the saved collection from ${profileSnapshotDate}. Live refresh unavailable.`
+            : error instanceof Error
+              ? error.message
+              : "This profile could not be loaded. Try Refresh profile again.",
         );
       })
       .finally(() => setProfileBusy(false));
@@ -2417,7 +2434,7 @@ function HomeContent() {
                       : "No ranked, unpicked locks in this collection. Explore your other practice options."}
                   </p>
                   <div className="hero-actions">
-                    <button className="primary-button" disabled={!candidates.length} onClick={chooseSurprise}
+                    <button className="primary-button" disabled={profileLoading || !candidates.length} onClick={chooseSurprise}
                       aria-controls={surprise ? "challenge-result" : undefined}>
                       <Icon name="shuffle" /> Find a challenge
                     </button>
@@ -2533,8 +2550,8 @@ function HomeContent() {
               <section className="section" id="analysis">
                 <SectionHeading
                   eyebrow="Owned-only analysis"
-                  title="Owned locks by belt rank and locking mechanism"
-                  copy="Belt, locking-mechanism, manufacturer, and matrix charts exclude wishlist locks. The collection-status chart remains a profile-level comparison."
+                  title="Belt ranks and mechanisms"
+                  copy="Select a belt or mechanism to explore the matching locks."
                 />
                 <div className="dashboard-grid">
                   <BeltChart onSelect={(rank) => showOwned(rank)} />
@@ -2606,8 +2623,8 @@ function HomeContent() {
               <section className="section community-section" id="community">
                 <SectionHeading
                   eyebrow="LPU community context"
-                  title="Collection depth and picking progress in context"
-                  copy={`${profile.name}’s owned and picked counts are compared with the public LPU Stats dashboard. Member belt distributions are shown separately because a picker’s belt and a lock’s rank measure different things.`}
+                  title="Community benchmarks"
+                  copy={`How ${profile.name} compares with profiles that share each list.`}
                 />
                 <div className="community-metrics">
                   <article className="community-metric">
@@ -2684,11 +2701,7 @@ function HomeContent() {
             <>
               <section className="section explorer-section" id="explorer">
                 <div className="explorer-heading">
-                  <SectionHeading
-                    eyebrow="Interactive explorer"
-                    title="Browse owned and wishlist locks"
-                    copy="Choose owned, wishlist, or all locks, then filter by belt rank, locking mechanism, or keyword."
-                  />
+                  <h2>Browse locks</h2>
                   <button className="export-button" disabled={!filteredLocks.length} onClick={exportCsv}>
                     <Icon name="download" /> Export filtered CSV
                   </button>

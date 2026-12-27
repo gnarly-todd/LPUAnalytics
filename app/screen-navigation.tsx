@@ -11,7 +11,7 @@ export const screens = [
   {
     id: "analysis",
     label: "Collection analysis",
-    description: "Belt ranks, mechanisms, manufacturers, published LPU collections, and insights.",
+    description: "See which ranks, mechanisms and manufacturers make up your collection.",
   },
   {
     id: "community",
@@ -373,22 +373,19 @@ export function HomeSummary({
       </header>
       <dl className="home-summary-counts">
         {[
-          { label: "Owned locks", value: owned },
-          { label: "Wishlist locks", value: wishlist },
-          { label: "Picked locks", value: picked },
-          { label: "Owned mechanisms", value: mechanisms },
+          { label: "Owned locks", value: owned, open: () => onExplore("Owned", false) },
+          { label: "Wishlist locks", value: wishlist, open: () => onExplore("Wishlist", false) },
+          { label: "Picked locks", value: picked, open: () => onExplore("Owned", true) },
+          { label: "Owned mechanisms", value: mechanisms, open: () => onNavigate("analysis") },
         ].map((item) => (
           <div key={item.label}>
             <dt>
               <button
                 type="button"
                 disabled={loading}
-                onClick={() => {
-                  if (item.label === "Owned mechanisms") onNavigate("analysis");
-                  else onExplore(item.label === "Wishlist locks" ? "Wishlist" : "Owned", item.label === "Picked locks");
-                }}
+                onClick={item.open}
               >
-                {item.label} <span aria-hidden="true">↗</span>
+                {item.label} <span aria-hidden="true">→</span>
               </button>
             </dt>
             <dd>{loading ? "…" : item.value === null ? "Not supplied" : item.value.toLocaleString("en-US")}</dd>
