@@ -19,6 +19,7 @@ async function run() {
     });
     await page.goto(root + "/LPUAnalytics/");
     await page.locator(".home-summary-counts").waitFor();
+    const previews = [];
     for (const width of [320,390,768,1440]) {
       await page.setViewportSize({width,height:850});
       for (const screen of ["home","analysis","community","lpu-insights","explorer","wishlist-owners","compare"]) {
@@ -35,10 +36,30 @@ async function run() {
           return {issues, art:art && [art.clientWidth, art.naturalWidth], height: document.body.scrollHeight};
         });
         console.log("Layout",width,screen,JSON.stringify(result));
+        if (process.env.LAYOUT_PREVIEW && [390,1440].includes(width)) {
+          await page.waitForTimeout(250);
+          previews.push(await page.screenshot({type:"jpeg",quality:75}));
+        }
         assert.equal(await page.locator("h1").count(),1);
         if (width === 390 && screen === "analysis")
           await page.locator("button[aria-label*='theme']").first().click();
       }
+    }
+    if (previews.length) {
+      const {execFileSync} = require("node:child_process");
+      const fs = require("node:fs");
+      previews.forEach((img,i) => fs.writeFileSync("/tmp/layout"+i+".jpg",img));
+      const buf = execFileSync("python3", ["-c", [
+        "from PIL import Image",
+        "import sys",
+        "out = Image.new('RGB',(1470,1010),'#888')",
+        "for i in range(14):",
+        "  img=Image.open('/tmp/layout%d.jpg'%i)",
+        "  img.thumbnail((208,452) if i<7 else (360,210))",
+        "  out.paste(img, (i*210,0) if i<7 else (((i-7)%4)*366,458+((i-7)//4)*214))",
+        "out.crop((0,0,1470,884)).save(sys.stdout.buffer,format='JPEG',quality=62)",
+      ].join("\n")]);
+      console.log("preview:"+buf.toString("base64"));
     }
     await page.evaluate(() => { location.hash = "#/home"; });
     await page.getByRole("button", {name:"Wishlist locks",exact:true}).click();

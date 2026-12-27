@@ -24,4 +24,5 @@ jobs:
       - name: Verify mobile and desktop layouts in Chrome
         run: |
           npm install --prefix "$RUNNER_TEMP/check" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
-          NODE_PATH="$RUNNER_TEMP/check/node_modules" node scripts/check-layout.cjs
+          python3 -m pip install pillow --quiet
+          LAYOUT_PREVIEW=1 NODE_PATH="$RUNNER_TEMP/check/node_modules" node scripts/check-layout.cjs

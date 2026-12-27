@@ -52,7 +52,7 @@ function client(requestApi = api) {
       if (failNextPoll && url.includes("cursor=")) { failNextPoll = false; return Promise.reject(new Error("Connection discarded during lock")); }
       return requestApi(url.replace(origin, ""), init);
     },
-    require: name => name === "./lpu-request" ? { LpuRateLimitError: RateError, RELAY_ORIGIN: origin } : { isExcludedOwner: id => id === "cLfKbWZnfGVAqIb18AoR7cjtr323", hydrateOwnerCache: async () => {}, readOwnerCache: id => snapshots.get(id), writeOwnerCache: async snapshot => snapshots.set(snapshot.id, snapshot) },
+    require: name => name === "./lpu-request" ? { LpuRateLimitError: RateError, RELAY_ORIGIN: origin } : { isExcludedOwner: id => id === "cLfKbWZnfGVAqIb18AoR7cjtr323", hydrateOwnerCache: async () => {}, readOwnerCache: id => snapshots.get(id), writeOwnerBatch: async batch => { for (const snapshot of batch) snapshots.set(snapshot.id, snapshot); } },
   });
   return module.exports;
 }
