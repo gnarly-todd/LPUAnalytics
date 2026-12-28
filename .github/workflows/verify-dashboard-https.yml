@@ -5,33 +5,44 @@ on:
 permissions: {}
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
+    runs-on: macos-latest
+    timeout-minutes: 3
     steps:
-      - name: Validate public HTTPS endpoints without authentication
-        shell: python
+      - name: Check Apple URLSession with default trust policy
         run: |
-          import concurrent.futures, subprocess
-          urls = [
-              "https://todd-lock-analytics.nice-life.chatgpt.site/",
-              "https://todd-lpu-profile-relay.nice-life.chatgpt.site/api/owner-scans/health",
-              "https://gnarly-todd.github.io/LPUAnalytics/",
-              "https://chatgpt.com/",
-              "https://ios.chat.openai.com/",
-              "https://ws.chatgpt.com/",
-              "https://auth.openai.com/",
-              "https://cdn.oaistatic.com/",
-              "https://files.oaiusercontent.com/",
-          ]
-          def verify(url):
-              # A private endpoint may return HTTP 401/403 after a valid handshake.
-              p = subprocess.run(["curl", "-sS", "-o", "/dev/null", "--max-time", "12",
-                                  "-w", "HTTP %{http_code} verify=%{ssl_verify_result}\\n%{certs}", url],
-                                  text=True, capture_output=True)
-              fields = [x for x in p.stdout.splitlines() if x.startswith(("HTTP ", "Subject:", "Issuer:", "Expire date:"))]
-              print("HTTPS:", url, " | ".join(fields), p.stderr.strip(), flush=True)
-              return p.returncode
-          with concurrent.futures.ThreadPoolExecutor(4) as pool:
-              results = list(pool.map(verify, urls))
-          if any(results):
-              raise SystemExit("One or more HTTPS checks did not complete")
+          swift - <<'SWIFT'
+          import Foundation
+          import Security
+          final class Handler: NSObject, URLSessionTaskDelegate {
+              func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+                  completionHandler(nil)
+              }
+              func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+                  if let trust = challenge.protectionSpace.serverTrust {
+                      let trusted = SecTrustEvaluateWithError(trust, nil)
+                      let chain = (SecTrustCopyCertificateChain(trust) as? [SecCertificate]) ?? []
+                      print("APPLE TRUST", challenge.protectionSpace.host, trusted, chain.map { SecCertificateCopySubjectSummary($0) as String? ?? "unknown" })
+                  }
+                  completionHandler(.performDefaultHandling, nil)
+              }
+          }
+          let config = URLSessionConfiguration.ephemeral
+          config.timeoutIntervalForResource = 15
+          let client = URLSession(configuration: config, delegate: Handler(), delegateQueue: nil)
+          let group = DispatchGroup()
+          let failures = DispatchGroup()
+          for address in ["https://todd-lock-analytics.nice-life.chatgpt.site/", "https://todd-lpu-profile-relay.nice-life.chatgpt.site/api/owner-scans/health", "https://chatgpt.com/", "https://ios.chat.openai.com/", "https://gnarly-todd.github.io/LPUAnalytics/"] {
+              group.enter()
+              client.dataTask(with: URL(string: address)!) { _, response, error in
+                  if let http = response as? HTTPURLResponse {
+                      print("APPLE HTTP", address, http.statusCode)
+                  } else {
+                      print("APPLE ERROR", address, error?.localizedDescription ?? "no response")
+                      failures.enter()
+                  }
+                  group.leave()
+              }.resume()
+          }
+          group.wait()
+          if failures.wait(timeout: .now()) != .success { exit(1) }
+          SWIFT
